@@ -1,0 +1,82 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "minimumReleaseAge": "3 days",
+  "rangeStrategy": "auto",
+  "packageRules": [
+    {
+      "description": "Never merge a major automatically, whatever the other rules say.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Runtime dependencies: keep the declared range (consumers share it), only the lockfile moves while the version still satisfies it.",
+      "matchDepTypes": ["dependencies"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "Peer ranges are the compatibility promise of the library: changed by hand only.",
+      "matchDepTypes": ["peerDependencies"],
+      "enabled": false
+    },
+    {
+      "description": "Radix primitives move together.",
+      "groupName": "radix",
+      "matchPackageNames": ["radix-ui", "@radix-ui/**"]
+    },
+    {
+      "description": "Lint, format and commit tooling.",
+      "groupName": "lint tooling",
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/**",
+        "eslint-plugin-*",
+        "typescript-eslint",
+        "globals",
+        "prettier",
+        "lint-staged",
+        "husky",
+        "@commitlint/**",
+        "publint",
+        "@arethetypeswrong/**"
+      ]
+    },
+    {
+      "description": "Test tooling.",
+      "groupName": "test tooling",
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/**",
+        "jsdom",
+        "@testing-library/**",
+        "@playwright/test",
+        "@axe-core/**"
+      ]
+    },
+    {
+      "description": "Vite and its plugins.",
+      "groupName": "vite",
+      "matchPackageNames": [
+        "vite",
+        "vite-plugin-*",
+        "@vitejs/**",
+        "@tailwindcss/vite"
+      ]
+    },
+    {
+      "description": "React and its types.",
+      "groupName": "react",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ]
+    }
+  ]
+}
