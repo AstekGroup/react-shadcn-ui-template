@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from './button'
@@ -104,11 +104,24 @@ describe('Dialog', () => {
     expect(screen.getByText('Open')).toHaveFocus()
   })
 
+  it('hides the page behind it from assistive technology while open', async () => {
+    setup()
+    expect(screen.getByRole('button', { name: 'before' })).toBeVisible()
+    await userEvent.click(screen.getByText('Open'))
+    await screen.findByRole('dialog')
+    expect(screen.queryByRole('button', { name: 'before' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'after' })).toBeNull()
+  })
+
   it('traps the focus inside while open', async () => {
     setup()
     await userEvent.click(screen.getByText('Open'))
     const dialog = await screen.findByRole('dialog')
     const inside = () => dialog.contains(document.activeElement)
+    expect(inside()).toBe(true)
+
+    // Focus pushed outside (here, programmatically) is brought back.
+    act(() => screen.getByText('before').focus())
     expect(inside()).toBe(true)
 
     for (let i = 0; i < 8; i++) {
