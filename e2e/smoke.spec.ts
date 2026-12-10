@@ -144,17 +144,32 @@ test.describe('dashboard chart', () => {
         '.recharts-bar-rectangle path, .recharts-bar-rectangle rect'
       )
       await expect(bars.first()).toBeVisible()
-      const fills = await bars.evaluateAll((els) =>
-        els.map((el) => getComputedStyle(el).fill)
-      )
-      expect(fills.length).toBeGreaterThan(0)
-      for (const fill of fills) {
-        // Computed colours come back as rgb()/oklch()/color(): black or an
-        // invalid (dropped) value both resolve to rgb(0, 0, 0).
-        expect(fill, 'computed fill').not.toBe('none')
-        expect(fill).not.toMatch(/^rgba?\(0,\s*0,\s*0(,\s*1)?\)$/)
-        expect(fill).not.toMatch(/^color\(srgb 0 0 0\)$/)
-      }
+      // Recharts re-renders the bars while it animates: a first read can hit
+      // detached nodes whose computed fill is "". Poll until every bar still
+      // attached to a .recharts-bar has a positive, non-black colour; the last
+      // reason is shown if it never does.
+      await expect
+        .poll(
+          () =>
+            bars.evaluateAll((els) => {
+              const fills = els
+                .filter((el) => el.isConnected && el.closest('.recharts-bar'))
+                .map((el) => getComputedStyle(el).fill)
+              // Computed colours come back as rgb()/oklch()/color()/lab(): an
+              // invalid (dropped) value resolves to black, or to "" if detached.
+              const isColour = (f: string) =>
+                /^(rgba?|oklch|oklab|lab|lch|hsla?|color)\(/.test(f)
+              const isBlack = (f: string) =>
+                /^rgba?\(0,\s*0,\s*0(,\s*1)?\)$/.test(f) ||
+                /^color\(srgb 0 0 0\)$/.test(f)
+              const bad = fills.filter((f) => !isColour(f) || isBlack(f))
+              return fills.length > 0 && bad.length === 0
+                ? 'ok'
+                : `${fills.length} bars, bad fills: ${JSON.stringify([...new Set(bad)])}`
+            }),
+          { message: 'computed fill of the bars', timeout: 10_000 }
+        )
+        .toBe('ok')
     })
   }
 })
