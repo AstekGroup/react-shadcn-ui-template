@@ -1,169 +1,186 @@
-# React + Shadcn UI Template
+# @astekgroup/react-shadcn-ui-template
 
-A modern, production-ready React template built with Vite, TypeScript, and Shadcn UI. Features a complete dashboard with dark mode, responsive design, and comprehensive component library.
+A themeable React component library built on shadcn/ui, Radix and Tailwind CSS 4:
+UI primitives, four layouts, four starter kits (dashboard, SaaS, e-commerce,
+landing), shared pages (auth, settings, profile, errors) and a router factory.
 
-![React](https://img.shields.io/badge/React-19.2.4-blue)
-![Vite](https://img.shields.io/badge/Vite-7.3.1-646CFF)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.2.1-38B2AC)
-![License](https://img.shields.io/badge/License-MIT-green)
+The repository holds two things in one package:
 
-## ✨ Features
+- **the library**, published to GitHub Packages (built into `dist/`);
+- **the showcase**, a Vite app that demonstrates it (built into
+  `dist-showcase/`, never published).
 
-- ⚡️ **Lightning Fast** - Built with Vite 7 for instant HMR
-- 🎨 **Beautiful UI** - Pre-configured Shadcn UI components
-- 🌓 **Dark Mode** - Full dark mode support with theme persistence
-- 📱 **Responsive** - Mobile-first responsive design
-- 🎯 **TypeScript** - Strict mode enabled for type safety
-- 🎭 **Accessible** - ARIA-compliant components from Radix UI
-- 📊 **Dashboard** - Complete dashboard with charts, tables, and stats
-- 🔧 **Customizable** - Easy to customize with CSS variables
-- 📦 **Monorepo Ready** - Easy integration into monorepo projects
-- 🤖 **AI Ready** - Includes AGENTS.md for AI coding assistants
+Readers who install the package go to [Using the library](#using-the-library);
+readers who work on this repository go to [Contributing](#contributing).
 
-## 🚀 Quick Start
+## Using the library
 
-### Prerequisites
+### Requirements
 
-- Node.js 18+ (or 20+ recommended)
-- pnpm 8+ (recommended) or npm/yarn
+- React and React DOM 19 or later, React Router 7 or later (peer dependencies).
+- A bundler that resolves `package.json#exports` (Vite, for example) and
+  TypeScript with `moduleResolution: "bundler"`. The package is ESM only.
+- Tailwind CSS 4 and `tw-animate-css` in your own project: the library ships
+  Tailwind source (`styles.css`), not compiled CSS.
 
-### Installation
+### Install from GitHub Packages
+
+The package is private to the `@astekgroup` scope. Tell your package manager
+where to find the scope, in a project `.npmrc`:
+
+```ini
+@astekgroup:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+The token is read from the environment: never write its value in a committed
+file. Create a personal access token (classic) with the `read:packages` scope,
+and export it in your shell or in your CI secrets:
 
 ```bash
-# Clone the template
-git clone <repository-url> my-project
-cd my-project
-
-# Install dependencies
-pnpm install
-
-# Start development server
-pnpm dev
+export NODE_AUTH_TOKEN=<your token>
 ```
 
-The app will be available at http://localhost:5173
-
-## 📁 Project Structure
-
-```
-├── src/
-│   ├── components/          # React components
-│   │   ├── ui/             # Shadcn UI components (auto-generated)
-│   │   ├── dashboard-layout.tsx
-│   │   ├── stats-cards.tsx
-│   │   ├── recent-activity.tsx
-│   │   ├── analytics-chart.tsx
-│   │   ├── quick-actions.tsx
-│   │   ├── recent-transactions.tsx
-│   │   ├── mode-toggle.tsx
-│   │   └── theme-provider.tsx
-│   ├── lib/                # Utilities and helpers
-│   │   ├── utils.ts
-│   │   └── mock-data.ts
-│   ├── hooks/              # Custom React hooks
-│   ├── App.tsx             # Main app component
-│   ├── main.tsx            # Entry point
-│   └── index.css           # Global styles
-├── resources/              # Shadcn UI documentation
-│   ├── 01-installation.md
-│   ├── 02-components.md
-│   ├── 03-theming.md
-│   └── ...
-├── public/                 # Static assets
-├── AGENTS.md              # AI agent instructions
-├── components.json        # Shadcn UI config
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
-```
-
-## 🎯 Available Scripts
+Then install the package and the libraries it expects from you:
 
 ```bash
-# Development
-pnpm dev              # Start dev server
-pnpm build            # Build for production
-pnpm preview          # Preview production build
-
-# Code Quality
-pnpm lint             # Lint code with ESLint
-pnpm type-check       # Check TypeScript types
-pnpm format           # Format code with Prettier
+pnpm add @astekgroup/react-shadcn-ui-template react react-dom react-router tw-animate-css
+pnpm add -D tailwindcss @tailwindcss/vite
 ```
 
-## 🎨 Dashboard Features
+(`npm install` and `yarn add` work the same way with the same `.npmrc`.)
 
-The template includes a comprehensive dashboard with:
+### Wire the styles
 
-### 📊 Statistics Cards
+In the CSS file that is your Tailwind 4 entry (the one with
+`@import 'tailwindcss'`):
 
-- Total Revenue
-- Subscriptions
-- Sales
-- Active Users
+```css
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@astekgroup/react-shadcn-ui-template/styles.css';
 
-### 📈 Analytics
+/* Path relative to this CSS file: adjust it to your layout. */
+@source '../node_modules/@astekgroup/react-shadcn-ui-template/dist';
+```
 
-- Interactive charts with Recharts
-- Bar charts for desktop/mobile data
-- Responsive data visualization
+- `styles.css` contains the `dark` variant, the mapping of the design tokens to
+  Tailwind colors and radii, the animation keyframes and the base layer. It
+  defines no brand color.
+- `tw-animate-css` provides the `animate-in`, `fade-in`... utilities that the
+  components use.
+- `@source` makes Tailwind scan the compiled library for the utility classes it
+  uses. Tailwind ignores `node_modules` by default. Some bundler plugins also
+  pick up classes from the modules they bundle, so a Vite build can look fine
+  without it; the Tailwind CLI and PostCSS do not, and the components then lose
+  styles.
 
-### 📋 Recent Activity
+### Provide the design tokens
 
-- Sales list with customer details
-- Avatar components
-- Transaction amounts
+The library draws no color of its own: your application supplies the values of
+these CSS custom properties, in light (`:root`) and dark (`.dark`), as complete
+colors (for example `oklch(...)`).
 
-### 💳 Transactions Table
+| Token                                               | Used for                         |
+| --------------------------------------------------- | -------------------------------- |
+| `--radius`                                          | base corner radius (light only)  |
+| `--background`, `--foreground`                      | page                             |
+| `--card`, `--card-foreground`                       | cards                            |
+| `--popover`, `--popover-foreground`                 | menus, popovers, toasts          |
+| `--primary`, `--primary-foreground`                 | main actions                     |
+| `--secondary`, `--secondary-foreground`             | secondary actions                |
+| `--muted`, `--muted-foreground`                     | quiet surfaces and text          |
+| `--accent`, `--accent-foreground`                   | hover and selected states        |
+| `--destructive`                                     | errors, destructive actions      |
+| `--border`, `--input`, `--ring`                     | borders, fields, focus ring      |
+| `--chart-1` ... `--chart-5`                         | charts                           |
+| `--sidebar`, `--sidebar-foreground`                 | sidebar surface and text         |
+| `--sidebar-primary`, `--sidebar-primary-foreground` | sidebar highlight                |
+| `--sidebar-accent`, `--sidebar-accent-foreground`   | sidebar hover and selected items |
+| `--sidebar-border`, `--sidebar-ring`                | sidebar border and focus ring    |
 
-- Invoice tracking
-- Status badges
-- Payment methods
-- Sortable columns
+All of them are read through `var(--token)`: define each one in `:root`, and
+redefine in `.dark` the ones whose value changes. The complete neutral palette
+the showcase uses is in [`src/index.css`](src/index.css); copy it as a
+starting point. A minimal example:
 
-### ⚡ Quick Actions
+```css
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --primary: oklch(0.55 0.2 260);
+  --primary-foreground: oklch(0.985 0 0);
+  /* ...every other token of the table... */
+}
 
-- Create new project
-- Add team members
-- Generate reports
-- Settings access
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --primary: oklch(0.7 0.15 260);
+  --primary-foreground: oklch(0.145 0 0);
+  /* ...every other token of the table... */
+}
+```
 
-### 🎨 UI Components
+A token you leave undefined makes the utilities that read it invalid (a
+transparent background, for example): define all of them.
 
-- Sidebar navigation
-- Breadcrumbs
-- Tabs for content organization
-- Dropdown menus
-- Avatars and badges
-- Progress indicators
-- Tooltips and dialogs
+### Providers
 
-## 🌓 Dark Mode
+```tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { RouterProvider } from 'react-router'
+import {
+  BrandProvider,
+  ThemeProvider,
+  createAppRouter,
+} from '@astekgroup/react-shadcn-ui-template'
+import './app.css' // your Tailwind entry
 
-Full dark mode support with:
+const router = createAppRouter() // or createAppRouter({ home: <Home /> })
 
-- System preference detection
-- Manual theme toggle
-- Theme persistence in localStorage
-- Smooth transitions
-- All components dark mode compatible
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ThemeProvider defaultTheme="system" storageKey="my-app-theme">
+      <BrandProvider brand={{ name: 'My product' }}>
+        <RouterProvider router={router} />
+      </BrandProvider>
+    </ThemeProvider>
+  </StrictMode>
+)
+```
 
-Toggle dark mode using the button in the header (top right).
-
-`useTheme()` returns `theme` (`'light' | 'dark' | 'system'`), `resolvedTheme` (`'light' | 'dark'`, with `'system'` resolved against the OS) and `setTheme`.
+- `ThemeProvider` stores the choice (`'light' | 'dark' | 'system'`) in
+  `localStorage` under `storageKey` (default `vite-ui-theme`) and puts the
+  `light` or `dark` class and `color-scheme` on `<html>`. Without it, theme
+  switching silently does nothing and `Toaster` stays light. `useTheme()`
+  returns `theme`, `resolvedTheme` (`'light' | 'dark'`: `'system'` resolved
+  against the OS, and kept up to date when the OS changes) and `setTheme`.
+- `BrandProvider` takes a partial `brand`: `name`, `logo`, `icon` and
+  `homeHref` (default `'/'`). Layouts, `BrandMark` and the authentication
+  pages show it; without it they show a neutral "Company".
+- `StyleProvider` (and `useStyle`) is optional: no component of the library
+  needs it, it only carries a `styleId` for your own code.
+- Layouts, `BrandMark` and the pages use React Router links, so render them
+  inside a router.
 
 ### Avoiding the flash of the wrong theme
 
-`ThemeProvider` applies the theme after React mounts, so a dark-mode user can see a white flash on load. Copy this blocking script into the `<head>` of your `index.html` (before your app script). The key (`vite-ui-theme` here) **must match the `storageKey` you pass to `ThemeProvider`**:
+`ThemeProvider` applies the theme after React mounts, so a dark-mode user can
+see a white flash on load. Copy this blocking script into the `<head>` of your
+`index.html`, before your app script. Two values must match your
+`ThemeProvider`: the key (`vite-ui-theme` here) is its `storageKey`, and the
+fallback (`'system'` here) is its `defaultTheme`: replace `'system'` with the
+value of `defaultTheme` if you set another one.
 
 ```html
 <script>
   ;(function () {
     try {
       var t = localStorage.getItem('vite-ui-theme')
-      if (t !== 'light' && t !== 'dark') t = 'system'
+      if (t !== 'light' && t !== 'dark' && t !== 'system') t = 'system'
       var dark =
         t === 'dark' ||
         (t === 'system' &&
@@ -176,186 +193,133 @@ Toggle dark mode using the button in the header (top right).
 </script>
 ```
 
-## 📦 Adding Components
+With a strict Content Security Policy (no `'unsafe-inline'` in `script-src`),
+this inline script is blocked until you allow it: add its `'sha256-...'` hash
+(recompute it whenever you edit the script) or a per-response `nonce`.
 
-The template has Shadcn UI configured and ready to use.
+### Entry points
 
-### Add New Components
+Everything is imported from the package name; nothing under `dist/` is
+importable by path. The table is derived from `package.json#exports`.
+
+| Entry point                                         | What it gives you                                                                                                                             | Example                                                                                         |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `@astekgroup/react-shadcn-ui-template`              | the app-building surface: providers, layouts, `createAppRouter`, `buildAppRoutes`, `cn`, `useIsMobile`, `KitManifest` and `KitRoute` types    | `import { ThemeProvider, createAppRouter } from '@astekgroup/react-shadcn-ui-template'`         |
+| `@astekgroup/react-shadcn-ui-template/providers`    | `ThemeProvider`, `useTheme`, `StyleProvider`, `useStyle`, `useStyleFromParams`, `BrandProvider`, `useBrand`, `BrandMark`                      | `import { useBrand } from '@astekgroup/react-shadcn-ui-template/providers'`                     |
+| `@astekgroup/react-shadcn-ui-template/layouts`      | `SidebarLayout`, `TopbarLayout`, `MinimalLayout`, `LandingLayout`, `KitLayoutResolver` and the layout types                                   | `import { SidebarLayout } from '@astekgroup/react-shadcn-ui-template/layouts'`                  |
+| `@astekgroup/react-shadcn-ui-template/pages`        | `LoginPage`, `SignupPage`, `ForgotPasswordPage`, the settings and profile pages, `NotFoundPage`, `ServerErrorPage`, `PageHeader`, `PageShell` | `import { LoginPage } from '@astekgroup/react-shadcn-ui-template/pages'`                        |
+| `@astekgroup/react-shadcn-ui-template/lib`          | `cn`, `createAppRouter`, `buildAppRoutes`                                                                                                     | `import { cn } from '@astekgroup/react-shadcn-ui-template/lib'`                                 |
+| `@astekgroup/react-shadcn-ui-template/hooks/*`      | one hook per file (today `use-mobile`)                                                                                                        | `import { useIsMobile } from '@astekgroup/react-shadcn-ui-template/hooks/use-mobile'`           |
+| `@astekgroup/react-shadcn-ui-template/kits/*`       | one starter kit per name: `dashboard`, `saas`, `ecommerce`, `landing` (its `manifest` and its pages)                                          | `import { manifest, DashboardHome } from '@astekgroup/react-shadcn-ui-template/kits/dashboard'` |
+| `@astekgroup/react-shadcn-ui-template/ui/*`         | one shadcn UI primitive per file (`button`, `dialog`, `table`, `sidebar`, `sonner`...)                                                        | `import { Button } from '@astekgroup/react-shadcn-ui-template/ui/button'`                       |
+| `@astekgroup/react-shadcn-ui-template/styles.css`   | the Tailwind source described in [Wire the styles](#wire-the-styles)                                                                          | `@import '@astekgroup/react-shadcn-ui-template/styles.css';`                                    |
+| `@astekgroup/react-shadcn-ui-template/package.json` | the package manifest                                                                                                                          | `import pkg from '@astekgroup/react-shadcn-ui-template/package.json' with { type: 'json' }`     |
+
+### Known limits
+
+- **Kits and demonstration pages are not configurable.** The kit pages
+  (dashboard, SaaS, e-commerce, landing) and the shared pages render fixed
+  English copy and mock data. You can mount them, wrap them or take them as a
+  model; you cannot change their content through props. The layouts, the
+  providers and the UI primitives are the reusable part.
+- **Single-page applications only.** Most files of `dist/` carry no
+  `'use client'` directive (14 of them keep it), the providers use React state
+  and context, and nothing has been tested with React Server Components or a
+  server framework. Use the library from client-rendered code (Vite, for
+  example).
+- **Types do not resolve under `node16` / `nodenext`.** The declaration files
+  contain relative imports without file extension, which those resolution modes
+  reject (the `attw` check of this repository reports it and ignores that rule
+  for now). With `moduleResolution: "bundler"` the types resolve.
+- **Visual variations stay in the showcase.** The `?style=` variations of the
+  showcase (React Bits, Magic UI, Aceternity, Animate UI) are not exported;
+  `StyleProvider` only carries the selected id.
+- **Private package.** Installing it needs a token with `read:packages` on the
+  organization's packages.
+
+## Contributing
+
+### Where things live
+
+| Path                                                | What                                                                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `src/` (except `showcase/`)                         | the library: providers, layouts, kits, pages, UI primitives, router factory. Built by `vite.lib.config.ts` into `dist/` |
+| `src/index.ts`                                      | the root entry; the other entry points are the folders mapped by `package.json#exports`                                 |
+| `src/styles.css`                                    | the design-system primitives, shipped raw as `dist/styles.css`                                                          |
+| `src/index.css`                                     | the showcase's own Tailwind entry, with the neutral token values                                                        |
+| `src/showcase/`                                     | the showcase app (routes, gallery, "Get Started" assistant). Never published                                            |
+| `src/main.tsx`, `src/App.tsx`, `src/lib/router.tsx` | showcase entry points, excluded from the library build                                                                  |
+| `tests/`, `src/**/*.test.tsx`                       | unit, component and contract tests (Vitest)                                                                             |
+| `e2e/`                                              | smoke test of the built showcase (Playwright and axe)                                                                   |
+| `scripts/`                                          | package checks (`check-dist.ts`, `check-pkg.ts`, `check-release-tag.ts`) and the template of the consumption test       |
+
+**Rule: nothing from `src/showcase` may end up in the published code.** The
+library must not import the showcase, statically or with `import()`: ESLint
+rejects it, and `pnpm check:pkg` fails if a file of `dist/` mentions it.
+
+### Prerequisites
+
+- Node.js 22.22.0 or later (`.nvmrc`; the scripts run TypeScript files
+  directly with Node).
+- pnpm, in the version of the `packageManager` field of `package.json`
+  (`corepack enable` selects it).
+- For the smoke test, the Playwright browser: `pnpm exec playwright install chromium`.
 
 ```bash
-# Add a single component
-pnpm dlx shadcn@latest add button
-
-# Add multiple components
-pnpm dlx shadcn@latest add card table dialog
+pnpm install --frozen-lockfile
+pnpm dev          # showcase dev server, http://localhost:5173
 ```
 
-### Available Components
+### Commands
 
-Over 50+ components available including:
+| Command             | What it does                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | Vite dev server of the showcase                                                                           |
+| `pnpm build`        | `tsc -b`, then builds the showcase into `dist-showcase/`                                                  |
+| `pnpm build:lib`    | builds the library into `dist/` (also run by `prepublishOnly`)                                            |
+| `pnpm preview`      | serves the built showcase                                                                                 |
+| `pnpm format`       | Prettier, writes                                                                                          |
+| `pnpm format:check` | Prettier, checks (code, Markdown, config)                                                                 |
+| `pnpm lint`         | ESLint with typed rules and `jsx-a11y`; no warning allowed                                                |
+| `pnpm type-check`   | `tsc -b` and the library project (`tsconfig.lib.json`)                                                    |
+| `pnpm test`         | Vitest: unit, component and contract tests                                                                |
+| `pnpm check:dist`   | contract guards on an existing `dist/` (no showcase leak, every export target exists)                     |
+| `pnpm check:pkg`    | builds the library, then guards, `publint`, `attw` and a consumption test of the packed tarball           |
+| `pnpm smoke`        | Playwright and axe on the built showcase (needs `pnpm build` first), port 4183, `SMOKE_PORT` to change it |
+| `pnpm changeset`    | describes a consumer-visible change for the changelog                                                     |
 
-- Forms: Input, Select, Textarea, Checkbox, Radio
-- Data Display: Table, Card, Badge, Avatar
-- Navigation: Tabs, Breadcrumb, Sidebar, Menu
-- Feedback: Dialog, Toast, Alert, Progress
-- And many more...
-
-See [components documentation](./resources/02-components.md) for the full list.
-
-## 🎨 Customization
-
-### Theme Colors
-
-Edit CSS variables in `src/index.css`:
-
-```css
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  /* ... more variables */
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  /* ... dark theme variables */
-}
-```
-
-### Component Styling
-
-All components use Tailwind CSS. Customize by:
-
-1. Modifying utility classes directly
-2. Editing component variants
-3. Overriding CSS variables
-
-See [theming documentation](./resources/03-theming.md) for details.
-
-## 🔧 Monorepo Integration
-
-This template is designed for easy monorepo integration.
-
-### Option 1: Clone into Monorepo
+### The oracle
 
 ```bash
-# From monorepo root
-cp -r path/to/react-shadcn-ui apps/my-app
-cd apps/my-app
-pnpm install
+pnpm verify
 ```
 
-### Option 2: As a Workspace Package
+runs, in this order and stopping at the first failure: `format:check`, `lint`,
+`type-check`, `test`, `build`, `check:pkg`, `smoke`. It is what the CI
+(`.github/workflows/ci.yml`) runs on every pull request and on `main`, and what
+the publication workflow requires. A change is done when it passes.
 
-1. Copy to `apps/` or `packages/`
-2. Update `package.json`:
-   ```json
-   {
-     "name": "@workspace/my-app"
-   }
-   ```
-3. Run `pnpm install` from monorepo root
+Git hooks (Husky) format and lint the staged files and check the commit message
+with commitlint (`commitlint.config.js`: conventional types, optional scope,
+header of 100 characters at most).
 
-See [monorepo documentation](./resources/06-monorepo.md) for detailed setup.
+### Releasing
 
-## 🤖 AI Agent Support
+Versions, changelog, tag and publication follow [RELEASING.md](RELEASING.md).
+Any change a consumer of `dist/` can see needs a changeset (`pnpm changeset`).
 
-This template includes an `AGENTS.md` file following the [agents.md](https://agents.md/) standard, providing:
+### Adding a shadcn component
 
-- Project overview and setup instructions
-- Code style guidelines
-- Testing procedures
-- Common tasks and troubleshooting
-- Environment configuration
-- Security considerations
+```bash
+pnpm dlx shadcn@latest add <component>
+```
 
-AI coding agents can use this file for context-aware assistance.
+The component lands in `src/components/ui/` (configuration in
+`components.json`) and becomes importable as `.../ui/<component>` without
+changing `package.json`. Run `pnpm verify`: the root export snapshot and the
+package checks tell you whether the public surface moved, and the change then
+needs a changeset.
 
-## 📚 Documentation
+## License
 
-Comprehensive documentation is available in the `/resources` folder:
-
-- [Installation Guide](./resources/01-installation.md) - Setup and configuration
-- [Components Reference](./resources/02-components.md) - All available components
-- [Theming Guide](./resources/03-theming.md) - Customize colors and styles
-- [CLI Reference](./resources/04-cli.md) - Command-line tools
-- [Dark Mode Setup](./resources/05-dark-mode.md) - Theme configuration
-- [Monorepo Integration](./resources/06-monorepo.md) - Workspace setup
-- [Custom Registry](./resources/07-registry.md) - Create component registries
-
-## 🛠️ Tech Stack
-
-- **React 19.2.4** - Latest React with concurrent features
-- **Vite 7.3.1** - Next generation frontend tooling
-- **TypeScript 5.9.3** - JavaScript with syntax for types
-- **Tailwind CSS 4.2.1** - Utility-first CSS framework
-- **Shadcn UI** - Re-usable components built with Radix UI
-- **Recharts** - Composable charting library
-- **Lucide React** - Beautiful & consistent icon toolkit
-- **next-themes** - Perfect dark mode in React apps
-
-## 🔒 Security
-
-- TypeScript strict mode enabled
-- ESLint with security rules
-- Environment variables for sensitive data
-- XSS protection via React JSX
-- Regular dependency updates recommended
-
-## 🤝 Contributing
-
-Contributions are welcome! This is a template project, so:
-
-1. Fork the repository
-2. Create your feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-MIT License - feel free to use this template for any project, commercial or personal.
-
-## 🙏 Credits
-
-Built with these amazing open source projects:
-
-- [Shadcn UI](https://ui.shadcn.com/) - Component library
-- [Radix UI](https://www.radix-ui.com/) - Unstyled, accessible components
-- [Tailwind CSS](https://tailwindcss.com/) - CSS framework
-- [Vite](https://vitejs.dev/) - Build tool
-- [React](https://react.dev/) - UI library
-
-## 📞 Support
-
-For issues and questions:
-
-- **Shadcn UI**: [Documentation](https://ui.shadcn.com/)
-- **Vite**: [Documentation](https://vitejs.dev/)
-- **React**: [Documentation](https://react.dev/)
-- **Tailwind CSS**: [Documentation](https://tailwindcss.com/)
-
-## 🚀 What's Next?
-
-After setup, you can:
-
-1. **Customize the dashboard** - Modify components in `src/components/`
-2. **Add new pages** - Create new components and routes
-3. **Connect to API** - Replace mock data with real API calls
-4. **Deploy** - Build and deploy to your favorite platform
-5. **Extend** - Add more Shadcn UI components as needed
-
-## 💡 Tips
-
-- Use `pnpm dev` for fast development with HMR
-- Add components with `pnpm dlx shadcn@latest add [component]`
-- Customize themes in `src/index.css`
-- Check `AGENTS.md` for AI assistant guidance
-- Read the documentation in `/resources` for detailed guides
-
----
-
-**Happy coding! 🎉**
-
-If you find this template helpful, please give it a ⭐
+MIT
