@@ -61,7 +61,11 @@ export function TopbarLayout({ children, nav, title }: LayoutProps) {
           {isMobile ? (
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open navigation menu"
+                >
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -95,7 +99,7 @@ export function TopbarLayout({ children, nav, title }: LayoutProps) {
                 variant="ghost"
                 size="icon"
                 className="size-9 rounded-full"
-                aria-label="Open account menu"
+                aria-label="Open account menu for JD"
               >
                 <Avatar className="h-9 w-9">
                   <AvatarFallback>JD</AvatarFallback>
@@ -113,7 +117,16 @@ export function TopbarLayout({ children, nav, title }: LayoutProps) {
           </DropdownMenu>
         </div>
       </header>
-      <main className="flex-1 overflow-y-auto p-6">{children}</main>
+      {/* Scrollable region: it must be focusable so keyboard users can scroll
+          it (axe: scrollable-region-focusable), hence the exception to the
+          no-noninteractive-tabindex rule. */}
+      <main
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className="flex-1 overflow-y-auto p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        {children}
+      </main>
     </div>
   )
 }

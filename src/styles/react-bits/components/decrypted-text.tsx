@@ -122,6 +122,9 @@ export const DecryptedText = ({
     }
 
     if (isHovering) {
+      // Starting the scramble when the hover state changes synchronises React
+      // state with an external timer: the intended use of an effect here.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsScrambling(true)
       interval = setInterval(() => {
         setRevealedIndices((prevRevealed) => {

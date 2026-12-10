@@ -9,7 +9,7 @@ interface MeteorsProps {
 }
 
 function generateMeteorStyles(number: number, angle: number) {
-  return [...new Array(number)].map(() => ({
+  return Array.from({ length: number }, () => ({
     '--angle': `${-angle}deg`,
     top: '-5%',
     left: `${Math.floor(Math.random() * 800)}px`,

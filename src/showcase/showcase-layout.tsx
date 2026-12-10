@@ -337,6 +337,7 @@ export function ShowcaseLayout() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub"
               >
                 <Github className="h-4 w-4" />
               </a>

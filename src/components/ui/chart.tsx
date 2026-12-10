@@ -30,6 +30,15 @@ type ChartContextProps = {
 
 const ChartContext = React.createContext<ChartContextProps | null>(null)
 
+// First usable (non-empty string or non-zero number) candidate as a string key.
+// Recharts dataKey may also be a function, which is not a usable config key.
+function toKey(...candidates: unknown[]): string {
+  for (const c of candidates) {
+    if (c && (typeof c === 'string' || typeof c === 'number')) return String(c)
+  }
+  return 'value'
+}
+
 function useChart() {
   const context = React.useContext(ChartContext)
 
@@ -144,11 +153,11 @@ function ChartTooltipContent({
     }
 
     const [item] = payload
-    const key = `${labelKey || item?.dataKey || item?.name || 'value'}`
+    const key = toKey(labelKey, item?.dataKey, item?.name)
     const itemConfig = getPayloadConfigFromPayload(config, item, key)
     const value =
       !labelKey && typeof label === 'string'
-        ? config[label as keyof typeof config]?.label || label
+        ? config[label]?.label || label
         : itemConfig?.label
 
     if (labelFormatter) {
@@ -192,9 +201,14 @@ function ChartTooltipContent({
         {payload
           .filter((item) => item.type !== 'none')
           .map((item, index) => {
-            const key = `${nameKey || item.name || item.dataKey || 'value'}`
+            const key = toKey(nameKey, item.name, item.dataKey)
             const itemConfig = getPayloadConfigFromPayload(config, item, key)
-            const indicatorColor = color || item.payload.fill || item.color
+            // Recharts types `payload` as any: narrow it to what is read here.
+            const itemPayload = item.payload as Parameters<
+              NonNullable<typeof formatter>
+            >[4]
+            const indicatorColor =
+              color || (item.payload as { fill?: string })?.fill || item.color
 
             return (
               <div
@@ -205,7 +219,7 @@ function ChartTooltipContent({
                 )}
               >
                 {formatter && item?.value !== undefined && item.name ? (
-                  formatter(item.value, item.name, item, index, item.payload)
+                  formatter(item.value, item.name, item, index, itemPayload)
                 ) : (
                   <>
                     {itemConfig?.icon ? (
@@ -290,7 +304,7 @@ function ChartLegendContent({
       {payload
         .filter((item) => item.type !== 'none')
         .map((item) => {
-          const key = `${nameKey || item.dataKey || 'value'}`
+          const key = toKey(nameKey, item.dataKey)
           const itemConfig = getPayloadConfigFromPayload(config, item, key)
 
           return (
@@ -341,20 +355,16 @@ function getPayloadConfigFromPayload(
     key in payload &&
     typeof payload[key as keyof typeof payload] === 'string'
   ) {
-    configLabelKey = payload[key as keyof typeof payload] as string
+    configLabelKey = payload[key as keyof typeof payload]
   } else if (
     payloadPayload &&
     key in payloadPayload &&
     typeof payloadPayload[key as keyof typeof payloadPayload] === 'string'
   ) {
-    configLabelKey = payloadPayload[
-      key as keyof typeof payloadPayload
-    ] as string
+    configLabelKey = payloadPayload[key as keyof typeof payloadPayload]
   }
 
-  return configLabelKey in config
-    ? config[configLabelKey]
-    : config[key as keyof typeof config]
+  return configLabelKey in config ? config[configLabelKey] : config[key]
 }
 
 export {

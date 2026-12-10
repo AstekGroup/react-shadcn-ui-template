@@ -34,13 +34,13 @@ export function LandingLayout({ children, nav }: LayoutProps) {
           <p>&copy; 2024 {brand.name}. All rights reserved.</p>
           <div className="flex-1" />
           <nav className="flex gap-4">
-            <a href="#" className="hover:underline">
+            <a href="#privacy" className="hover:underline">
               Privacy
             </a>
-            <a href="#" className="hover:underline">
+            <a href="#terms" className="hover:underline">
               Terms
             </a>
-            <a href="#" className="hover:underline">
+            <a href="#contact" className="hover:underline">
               Contact
             </a>
           </nav>

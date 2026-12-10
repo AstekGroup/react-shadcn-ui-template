@@ -15,6 +15,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <Card className="overflow-hidden">
       <CardHeader className="p-0">
         <Link to={`/kit/ecommerce/product/${product.id}`}>
+          <span className="sr-only">{product.name}</span>
           <div className="bg-muted relative flex aspect-square items-center justify-center">
             <ShoppingBag className="text-muted-foreground h-12 w-12" />
             {product.badge && (

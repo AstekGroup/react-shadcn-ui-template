@@ -28,7 +28,7 @@ export function ProductDetail() {
           <Button
             variant="outline"
             className="mt-4"
-            onClick={() => navigate('/kit/ecommerce')}
+            onClick={() => void navigate('/kit/ecommerce')}
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Catalog
@@ -43,7 +43,7 @@ export function ProductDetail() {
       <Button
         variant="ghost"
         size="sm"
-        onClick={() => navigate('/kit/ecommerce')}
+        onClick={() => void navigate('/kit/ecommerce')}
       >
         <ArrowLeft className="mr-2 h-4 w-4" />
         Back to Catalog
@@ -84,6 +84,7 @@ export function ProductDetail() {
                 <Button
                   variant="outline"
                   size="icon-sm"
+                  aria-label="Decrease quantity"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
                   disabled={quantity <= 1}
                 >
@@ -93,6 +94,7 @@ export function ProductDetail() {
                 <Button
                   variant="outline"
                   size="icon-sm"
+                  aria-label="Increase quantity"
                   onClick={() => setQuantity(quantity + 1)}
                 >
                   <Plus className="h-4 w-4" />

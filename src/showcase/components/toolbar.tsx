@@ -54,7 +54,7 @@ export function Toolbar() {
   return (
     <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border bg-background/80 px-4 py-2 shadow-lg backdrop-blur-sm">
       <Button variant="ghost" size="icon" asChild>
-        <Link to="/">
+        <Link to="/" aria-label="Showcase home">
           <Home className="h-4 w-4" />
         </Link>
       </Button>

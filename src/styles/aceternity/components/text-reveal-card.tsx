@@ -138,7 +138,7 @@ export const TextRevealCardDescription = ({
 }
 
 function generateStarData() {
-  return [...Array(80)].map((_, i) => ({
+  return Array.from({ length: 80 }, (_, i) => ({
     id: i,
     animateTop: `calc(${Math.random() * 100}% + ${Math.random() * 4 - 2}px)`,
     animateLeft: `calc(${Math.random() * 100}% + ${Math.random() * 4 - 2}px)`,

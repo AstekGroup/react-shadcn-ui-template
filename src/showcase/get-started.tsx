@@ -252,10 +252,13 @@ export function GetStarted() {
 
   const handleCopy = () => {
     if (!prompt) return
-    navigator.clipboard.writeText(prompt).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
+    navigator.clipboard
+      .writeText(prompt)
+      .then(() => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+      })
+      .catch(() => setCopied(false))
   }
 
   const step1Done = selectedKit !== null
@@ -390,9 +393,9 @@ export function GetStarted() {
               <span className="text-muted-foreground">
                 Prompt configured for:
               </span>
-              <Badge variant="secondary">{selectedKit!.label} kit</Badge>
+              <Badge variant="secondary">{selectedKit.label} kit</Badge>
               <span className="text-muted-foreground">+</span>
-              <Badge variant="secondary">{selectedStyle!.label} style</Badge>
+              <Badge variant="secondary">{selectedStyle.label} style</Badge>
             </div>
 
             {/* Code block */}

@@ -16,7 +16,7 @@ export function ServerErrorPage() {
         Something went wrong on our end. Please try again later or contact
         support if the problem persists.
       </p>
-      <Button onClick={() => navigate(0)} className="mt-8">
+      <Button onClick={() => void navigate(0)} className="mt-8">
         Try again
       </Button>
     </div>
