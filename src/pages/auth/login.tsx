@@ -1,3 +1,4 @@
+import { BrandMark } from '@/components/brand-mark'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
@@ -17,9 +18,7 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-lg bg-primary">
-            <span className="text-lg font-bold text-primary-foreground">A</span>
-          </div>
+          <BrandMark className="mx-auto mb-2" />
           <CardTitle className="text-2xl">Welcome back</CardTitle>
           <CardDescription>
             Enter your credentials to access your account
