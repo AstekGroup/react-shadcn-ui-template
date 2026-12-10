@@ -25,6 +25,23 @@ export default defineConfig([
           ],
         },
       ],
+      // no-restricted-imports does not see import() expressions nor
+      // typeof import('...') types: cover them with a syntax selector.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'ImportExpression[source.value=/(^@\\/showcase(\\/|$))|((^|\\/)showcase(\\/|$))/]',
+          message:
+            'src/showcase is app-only and not published: do not import it from library code.',
+        },
+        {
+          selector:
+            'TSImportType[argument.literal.value=/(^@\\/showcase(\\/|$))|((^|\\/)showcase(\\/|$))/]',
+          message:
+            'src/showcase is app-only and not published: do not import it from library code.',
+        },
+      ],
     },
   },
   {
