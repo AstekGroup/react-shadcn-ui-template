@@ -29,6 +29,24 @@ async function open(page: Page, path: string) {
   await expect(page.getByText('Loading...')).toHaveCount(0)
 }
 
+/**
+ * Waits until entrance animations are over: axe reads computed colours, and a
+ * text caught mid-fade has a transient, meaningless contrast.
+ */
+async function settle(page: Page) {
+  await page.waitForLoadState('networkidle')
+  // Infinite animations never finish: only wait for the finite ones.
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => a.finished)
+    )
+  )
+  await page.waitForTimeout(1500)
+}
+
 test('derives a plausible list of routes from the code', () => {
   expect(ROUTES.length).toBeGreaterThan(20)
   for (const expected of [
@@ -67,8 +85,7 @@ for (const route of [...ROUTES, UNKNOWN_PATH]) {
       const scheme = isDark(testInfo) ? 'dark' : 'light'
       await open(page, route)
       // Let entrance animations settle: axe reads computed colours.
-      await page.waitForLoadState('networkidle')
-      await page.waitForTimeout(500)
+      await settle(page)
 
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -101,11 +118,13 @@ for (const route of [...ROUTES, UNKNOWN_PATH]) {
 test('every accessibility exception still applies', async ({
   page,
 }, testInfo) => {
+  // One page visit and one settle per exception.
+  test.setTimeout(120_000)
   const scheme = isDark(testInfo) ? 'dark' : 'light'
   const stale: string[] = []
   for (const e of A11Y_EXCEPTIONS.filter((x) => x.schemes.includes(scheme))) {
     await open(page, e.route)
-    await page.waitForLoadState('networkidle')
+    await settle(page)
     const { violations } = await new AxeBuilder({ page }).analyze()
     const hit = violations.some(
       (v) =>

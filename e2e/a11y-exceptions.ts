@@ -50,12 +50,6 @@ export const A11Y_EXCEPTIONS: A11yException[] = [
   contrast('/showcase/get-started', '.text-amber-500', ['light']),
   contrast('/showcase/layouts/sidebar', '.text-emerald-600', ['light']),
   contrast('/showcase/layouts/topbar', '.text-emerald-600', ['light']),
-  contrast(
-    '/showcase/styles/aceternity',
-    '.leading-snug > .opacity-0',
-    ['light', 'dark'],
-    'Text of an entrance animation (opacity-0 children of a reveal effect) measured before it is revealed; the effect owns the opacity.'
-  ),
   contrast('/showcase/styles/animate-ui', '.bg-emerald-600', ['light', 'dark']),
   contrast('/showcase/styles/animate-ui', '.bg-violet-600', ['dark']),
   contrast(
