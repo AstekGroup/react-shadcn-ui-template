@@ -8,6 +8,7 @@
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
+import { SAMPLES } from './export-samples.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = join(root, 'dist')
@@ -62,14 +63,6 @@ function expandStar(target: string): string[] {
     .filter((f) => f.startsWith(prefix) && f.endsWith(suffix))
     .map((f) => f.slice(prefix.length, f.length - suffix.length))
     .filter((name) => !name.includes('/'))
-}
-
-// Names that must be reachable through each pattern (a sample, in addition to
-// checking every matched file).
-const SAMPLES: Record<string, string[]> = {
-  './ui/*': ['button', 'dialog', 'tabs'],
-  './kits/*': ['dashboard', 'saas', 'ecommerce', 'landing'],
-  './hooks/*': ['use-mobile'],
 }
 
 for (const [subpath, value] of Object.entries(pkg.exports)) {

@@ -14,6 +14,10 @@ import {
   Button,
   buttonVariants,
 } from '@astekgroup/react-shadcn-ui-template/ui/button'
+import { useIsMobile } from '@astekgroup/react-shadcn-ui-template/hooks/use-mobile'
+import { manifest as dashboardKit } from '@astekgroup/react-shadcn-ui-template/kits/dashboard'
+import { cn as libCn } from '@astekgroup/react-shadcn-ui-template/lib'
+import { LoginPage } from '@astekgroup/react-shadcn-ui-template/pages'
 import { StyleProvider } from '@astekgroup/react-shadcn-ui-template/providers'
 import {
   LandingLayout,
@@ -48,6 +52,8 @@ const router = createAppRouter({
 
 // Referenced so the layouts entry is really part of the type-check.
 export const layouts = { LandingLayout, TopbarLayout }
+// Same for the hooks, kits, lib and pages entries (never imported otherwise).
+export const others = { useIsMobile, dashboardKit, libCn, LoginPage }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

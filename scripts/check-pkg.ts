@@ -21,6 +21,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { SAMPLE_ENTRYPOINTS } from './export-samples.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
@@ -62,6 +63,10 @@ const ATTW_ARGS = [
   'internal-resolution-error', // à lever au lot 3 (exports corrigés)
   '--exclude-entrypoints',
   './styles.css', // not a JavaScript module: see above
+  // attw does not expand the ./ui/*, ./kits/* and ./hooks/* patterns (most of
+  // the public surface): analyse a sample of concrete entry points instead.
+  '--include-entrypoints',
+  ...SAMPLE_ENTRYPOINTS,
 ]
 
 const work = mkdtempSync(join(tmpdir(), 'pkg-check-'))
