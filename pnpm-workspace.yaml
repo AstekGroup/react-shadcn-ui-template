@@ -1,2 +1,9 @@
 allowBuilds:
   esbuild: true
+
+# eslint-plugin-jsx-a11y declares eslint <= 9 but works with the flat config of
+# eslint 10 (verified by pnpm lint and its mutations); drop this once it widens
+# its peer range.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'
