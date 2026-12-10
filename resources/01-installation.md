@@ -5,6 +5,7 @@
 shadcn/ui est une collection de composants UI magnifiquement conçus et accessibles que vous pouvez copier et coller dans vos applications. Ce n'est pas une bibliothèque de composants, mais une plateforme de distribution de code qui fonctionne avec vos frameworks préférés.
 
 **Caractéristiques principales :**
+
 - **Trust Score : 10/10**
 - **1251 exemples de code disponibles**
 - Composants accessibles et personnalisables
@@ -20,6 +21,7 @@ npx shadcn@latest init
 ```
 
 Cette commande va :
+
 - Installer les dépendances nécessaires
 - Ajouter l'utilitaire `cn`
 - Configurer les variables CSS pour le theming
@@ -59,6 +61,7 @@ npm install class-variance-authority clsx tailwind-merge lucide-react tw-animate
 ```
 
 Ces packages incluent :
+
 - `class-variance-authority` : Gestion des variantes de composants
 - `clsx` : Utilitaire de classes conditionnelles
 - `tailwind-merge` : Fusion intelligente des classes Tailwind
@@ -98,8 +101,8 @@ Créez `components.json` à la racine de votre projet :
 Ajoutez à votre `src/styles/globals.css` :
 
 ```css
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -325,16 +328,16 @@ npx shadcn diff button
 ## Utilisation programmatique
 
 ```typescript
-import { addComponents, getConfig } from "shadcn"
+import { addComponents, getConfig } from 'shadcn'
 
 // Charger la configuration existante
 const config = await getConfig(process.cwd())
 
 // Ajouter des composants
-await addComponents(["button", "card", "dialog"], config, {
+await addComponents(['button', 'card', 'dialog'], config, {
   overwrite: false,
   silent: false,
-  isNewProject: false
+  isNewProject: false,
 })
 ```
 
@@ -359,5 +362,3 @@ await addComponents(["button", "card", "dialog"], config, {
 - Consultez [02-components.md](./02-components.md) pour la liste complète des composants
 - Voir [03-theming.md](./03-theming.md) pour personnaliser l'apparence
 - Référez-vous à [04-cli.md](./04-cli.md) pour les commandes avancées
-
-

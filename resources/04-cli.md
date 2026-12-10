@@ -165,6 +165,7 @@ npx shadcn diff button
 ```
 
 La commande affichera :
+
 - Les composants avec des mises à jour disponibles
 - Les fichiers modifiés
 - Un diff détaillé des changements
@@ -207,10 +208,10 @@ npx shadcn@latest add ./local-registry/button.json
 ### Initialiser un projet
 
 ```typescript
-import { runInit } from "shadcn"
+import { runInit } from 'shadcn'
 
 const config = await runInit({
-  cwd: "/path/to/project",
+  cwd: '/path/to/project',
   yes: true,
   defaults: false,
   force: false,
@@ -219,11 +220,11 @@ const config = await runInit({
   srcDir: true,
   cssVariables: true,
   baseStyle: true,
-  baseColor: "slate",
-  components: ["button", "card"],
+  baseColor: 'slate',
+  components: ['button', 'card'],
 })
 
-console.log("Project initialized with config:")
+console.log('Project initialized with config:')
 console.log(config.style) // "new-york"
 console.log(config.resolvedPaths.components) // "/path/to/project/src/components"
 ```
@@ -231,16 +232,16 @@ console.log(config.resolvedPaths.components) // "/path/to/project/src/components
 ### Ajouter des composants
 
 ```typescript
-import { addComponents, getConfig } from "shadcn"
+import { addComponents, getConfig } from 'shadcn'
 
 // Charger la configuration existante
 const config = await getConfig(process.cwd())
 
 // Ajouter des composants
-await addComponents(["button", "card", "dialog"], config, {
+await addComponents(['button', 'card', 'dialog'], config, {
   overwrite: false,
   silent: false,
-  isNewProject: false
+  isNewProject: false,
 })
 
 // Les composants sont maintenant installés avec :
@@ -253,12 +254,12 @@ await addComponents(["button", "card", "dialog"], config, {
 ### Résoudre les dépendances
 
 ```typescript
-import { resolveRegistryItems } from "shadcn/registry"
+import { resolveRegistryItems } from 'shadcn/registry'
 
 // Résoudre toutes les dépendances pour un composant
-const tree = await resolveRegistryItems(["dialog"], {
+const tree = await resolveRegistryItems(['dialog'], {
   config: {
-    style: "new-york",
+    style: 'new-york',
   },
 })
 
@@ -276,7 +277,7 @@ import {
   getRegistryStyles,
   getRegistryBaseColors,
   getRegistryIcons,
-} from "shadcn/registry"
+} from 'shadcn/registry'
 
 // Obtenir tous les composants disponibles
 const index = await getShadcnRegistryIndex()
@@ -459,5 +460,3 @@ REGISTRY_TOKEN=your-token
 - Consultez [06-registry.md](./06-registry.md) pour créer vos propres registres
 - Voir [01-installation.md](./01-installation.md) pour l'installation initiale
 - Référez-vous à [02-components.md](./02-components.md) pour la liste des composants
-
-

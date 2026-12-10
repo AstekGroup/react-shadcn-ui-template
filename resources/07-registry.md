@@ -84,7 +84,7 @@ npm install shadcn@canary
 Créez `registry/new-york/hello-world/hello-world.tsx` :
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 
 export function HelloWorld() {
   return <Button>Hello World</Button>
@@ -525,7 +525,7 @@ npx shadcn@latest add http://localhost:3000/r/hello-world.json
 
 ```typescript
 // app/r/[name]/route.ts
-import { NextRequest, NextResponse } from "next/server"
+import { NextRequest, NextResponse } from 'next/server'
 
 export async function GET(
   request: NextRequest,
@@ -540,13 +540,10 @@ export async function GET(
 
 ```typescript
 async function GET(request: NextRequest) {
-  const token = request.headers.get("Authorization")
-  
+  const token = request.headers.get('Authorization')
+
   if (!token || !isValidToken(token)) {
-    return NextResponse.json(
-      { error: "Unauthorized" },
-      { status: 401 }
-    )
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   const component = await getComponent(params.name)
@@ -561,7 +558,7 @@ async function GET(request: NextRequest) {
   const user = await authenticateUser(request)
   const preferences = await getUserPreferences(user.id)
   const component = await getPersonalizedComponent(params.name, preferences)
-  
+
   return NextResponse.json(component)
 }
 ```
@@ -645,19 +642,19 @@ async function GET(request: NextRequest) {
 ## Définir un composant avec TypeScript
 
 ```typescript
-import { z } from "zod"
-import { registryItemSchema } from "shadcn/schema"
+import { z } from 'zod'
+import { registryItemSchema } from 'shadcn/schema'
 
 const myComponent: z.infer<typeof registryItemSchema> = {
-  name: "my-button",
-  type: "registry:ui",
-  description: "A customized button component",
-  dependencies: ["@radix-ui/react-slot", "class-variance-authority"],
-  registryDependencies: ["utils"],
+  name: 'my-button',
+  type: 'registry:ui',
+  description: 'A customized button component',
+  dependencies: ['@radix-ui/react-slot', 'class-variance-authority'],
+  registryDependencies: ['utils'],
   files: [
     {
-      path: "my-button.tsx",
-      type: "registry:ui",
+      path: 'my-button.tsx',
+      type: 'registry:ui',
       content: `
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
@@ -707,15 +704,15 @@ Button.displayName = "Button"
 
 export { Button, buttonVariants }
 `,
-    }
+    },
   ],
   tailwind: {
     config: {
       theme: {
         extend: {
           colors: {
-            primary: "hsl(var(--primary))",
-            "primary-foreground": "hsl(var(--primary-foreground))",
+            primary: 'hsl(var(--primary))',
+            'primary-foreground': 'hsl(var(--primary-foreground))',
           },
         },
       },
@@ -723,12 +720,12 @@ export { Button, buttonVariants }
   },
   cssVars: {
     light: {
-      primary: "222.2 47.4% 11.2%",
-      "primary-foreground": "210 40% 98%",
+      primary: '222.2 47.4% 11.2%',
+      'primary-foreground': '210 40% 98%',
     },
     dark: {
-      primary: "210 40% 98%",
-      "primary-foreground": "222.2 47.4% 11.2%",
+      primary: '210 40% 98%',
+      'primary-foreground': '222.2 47.4% 11.2%',
     },
   },
 }
@@ -799,5 +796,3 @@ npm run dev
 - Consultez [04-cli.md](./04-cli.md) pour les commandes CLI
 - Voir [01-installation.md](./01-installation.md) pour l'installation de base
 - Référez-vous à [02-components.md](./02-components.md) pour les composants disponibles
-
-

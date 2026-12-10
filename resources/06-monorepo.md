@@ -278,6 +278,7 @@ pnpm dlx shadcn@latest add button -c apps/web
 ```
 
 La CLI va automatiquement :
+
 1. Installer le composant dans `packages/ui/src/components`
 2. Configurer les imports dans `apps/web`
 3. Mettre à jour les chemins d'alias
@@ -288,14 +289,14 @@ La CLI va automatiquement :
 
 ```tsx
 // Importer des composants UI partagés
-import { Button } from "@workspace/ui/components/button"
-import { Card } from "@workspace/ui/components/card"
+import { Button } from '@workspace/ui/components/button'
+import { Card } from '@workspace/ui/components/card'
 
 // Importer des utilitaires
-import { cn } from "@workspace/ui/lib/utils"
+import { cn } from '@workspace/ui/lib/utils'
 
 // Importer des hooks
-import { useTheme } from "@workspace/ui/hooks/use-theme"
+import { useTheme } from '@workspace/ui/hooks/use-theme'
 ```
 
 ### Créer un index pour faciliter les imports
@@ -304,23 +305,23 @@ Créez `packages/ui/src/index.ts` :
 
 ```typescript
 // Composants
-export { Button } from "./components/button"
-export { Card } from "./components/card"
-export { Dialog } from "./components/dialog"
+export { Button } from './components/button'
+export { Card } from './components/card'
+export { Dialog } from './components/dialog'
 // ... autres composants
 
 // Utilitaires
-export { cn } from "./lib/utils"
+export { cn } from './lib/utils'
 
 // Hooks
-export { useTheme } from "./hooks/use-theme"
-export { useToast } from "./hooks/use-toast"
+export { useTheme } from './hooks/use-theme'
+export { useToast } from './hooks/use-toast'
 ```
 
 Puis importez facilement :
 
 ```tsx
-import { Button, Card, Dialog } from "@workspace/ui"
+import { Button, Card, Dialog } from '@workspace/ui'
 ```
 
 ## Configuration Tailwind
@@ -328,23 +329,21 @@ import { Button, Card, Dialog } from "@workspace/ui"
 ### packages/ui/tailwind.config.ts
 
 ```typescript
-import type { Config } from "tailwindcss"
+import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
         // ... autres couleurs
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
       },
     },
   },
@@ -357,13 +356,13 @@ export default config
 ### apps/web/tailwind.config.ts
 
 ```typescript
-import type { Config } from "tailwindcss"
-import uiConfig from "../../packages/ui/tailwind.config"
+import type { Config } from 'tailwindcss'
+import uiConfig from '../../packages/ui/tailwind.config'
 
 const config: Config = {
   content: [
-    "./src/**/*.{js,ts,jsx,tsx,mdx}",
-    "../../packages/ui/src/**/*.{js,ts,jsx,tsx,mdx}",
+    './src/**/*.{js,ts,jsx,tsx,mdx}',
+    '../../packages/ui/src/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   presets: [uiConfig],
   theme: {
@@ -380,8 +379,8 @@ export default config
 ### packages/ui/src/styles/globals.css
 
 ```css
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -410,7 +409,7 @@ export default config
 ### apps/web/src/app/globals.css
 
 ```css
-@import "@workspace/ui/styles/globals.css";
+@import '@workspace/ui/styles/globals.css';
 
 /* Styles spécifiques à l'application */
 ```
@@ -551,6 +550,7 @@ Ajoutez des scripts pour faciliter le développement :
 **Problème :** `Cannot find module '@workspace/ui/components/button'`
 
 **Solution :**
+
 1. Vérifiez que le package est dans `dependencies`
 2. Exécutez `pnpm install`
 3. Vérifiez les alias dans `tsconfig.json`
@@ -560,6 +560,7 @@ Ajoutez des scripts pour faciliter le développement :
 **Problème :** Les styles Tailwind ne s'appliquent pas.
 
 **Solution :**
+
 1. Importez `globals.css` dans votre app
 2. Vérifiez que le content path inclut `packages/ui`
 3. Redémarrez le serveur de dev
@@ -569,6 +570,7 @@ Ajoutez des scripts pour faciliter le développement :
 **Problème :** TypeScript ne reconnaît pas les types.
 
 **Solution :**
+
 1. Vérifiez que `@workspace/ui` exporte correctement les types
 2. Ajoutez `"moduleResolution": "bundler"` dans tsconfig
 3. Redémarrez TypeScript server
@@ -577,9 +579,14 @@ Ajoutez des scripts pour faciliter le développement :
 
 ```tsx
 // apps/web/src/app/page.tsx
-import { Button } from "@workspace/ui/components/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card"
-import { useTheme } from "@workspace/ui/hooks/use-theme"
+import { Button } from '@workspace/ui/components/button'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@workspace/ui/components/card'
+import { useTheme } from '@workspace/ui/hooks/use-theme'
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -591,7 +598,7 @@ export default function Home() {
           <CardTitle>Monorepo Example</CardTitle>
         </CardHeader>
         <CardContent>
-          <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+          <Button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
             Toggle Theme
           </Button>
         </CardContent>
@@ -606,5 +613,3 @@ export default function Home() {
 - Consultez [01-installation.md](./01-installation.md) pour l'installation de base
 - Voir [04-cli.md](./04-cli.md) pour les commandes CLI
 - Référez-vous à [02-components.md](./02-components.md) pour les composants disponibles
-
-

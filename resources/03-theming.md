@@ -326,7 +326,7 @@ Variables complètes pour Zinc :
   /* Variables de base */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  
+
   /* Variables personnalisées */
   --success: oklch(0.6 0.2 145);
   --success-foreground: oklch(1 0 0);
@@ -488,5 +488,3 @@ Les composants utiliseront alors `tw-bg-background` au lieu de `bg-background`.
 - Consultez [05-dark-mode.md](./05-dark-mode.md) pour implémenter le mode sombre
 - Voir [06-registry.md](./06-registry.md) pour créer des registres personnalisés
 - Référez-vous à [02-components.md](./02-components.md) pour la liste des composants
-
-

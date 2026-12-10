@@ -17,10 +17,10 @@ npm install next-themes
 Créez `components/theme-provider.tsx` :
 
 ```tsx
-"use client"
+'use client'
 
-import * as React from "react"
-import { ThemeProvider as NextThemesProvider } from "next-themes"
+import * as React from 'react'
+import { ThemeProvider as NextThemesProvider } from 'next-themes'
 
 export function ThemeProvider({
   children,
@@ -35,7 +35,7 @@ export function ThemeProvider({
 Dans `app/layout.tsx` :
 
 ```tsx
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from '@/components/theme-provider'
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
@@ -63,16 +63,16 @@ export default function RootLayout({ children }: RootLayoutProps) {
 Créez `components/mode-toggle.tsx` :
 
 ```tsx
-import { Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
+import { Moon, Sun } from 'lucide-react'
+import { useTheme } from 'next-themes'
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu'
 
 export function ModeToggle() {
   const { setTheme } = useTheme()
@@ -87,13 +87,13 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
+        <DropdownMenuItem onClick={() => setTheme('light')}>
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
+        <DropdownMenuItem onClick={() => setTheme('dark')}>
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
+        <DropdownMenuItem onClick={() => setTheme('system')}>
           System
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -109,9 +109,9 @@ export function ModeToggle() {
 Créez `components/theme-provider.tsx` :
 
 ```tsx
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from 'react'
 
-type Theme = "dark" | "light" | "system"
+type Theme = 'dark' | 'light' | 'system'
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -125,7 +125,7 @@ type ThemeProviderState = {
 }
 
 const initialState: ThemeProviderState = {
-  theme: "system",
+  theme: 'system',
   setTheme: () => null,
 }
 
@@ -133,8 +133,8 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
-  storageKey = "vite-ui-theme",
+  defaultTheme = 'system',
+  storageKey = 'vite-ui-theme',
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
@@ -144,13 +144,13 @@ export function ThemeProvider({
   useEffect(() => {
     const root = window.document.documentElement
 
-    root.classList.remove("light", "dark")
+    root.classList.remove('light', 'dark')
 
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+    if (theme === 'system') {
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
         .matches
-        ? "dark"
-        : "light"
+        ? 'dark'
+        : 'light'
 
       root.classList.add(systemTheme)
       return
@@ -178,7 +178,7 @@ export const useTheme = () => {
   const context = useContext(ThemeProviderContext)
 
   if (context === undefined)
-    throw new Error("useTheme must be used within a ThemeProvider")
+    throw new Error('useTheme must be used within a ThemeProvider')
 
   return context
 }
@@ -189,7 +189,7 @@ export const useTheme = () => {
 Dans `App.tsx` :
 
 ```tsx
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from '@/components/theme-provider'
 
 function App() {
   return (
@@ -205,16 +205,16 @@ export default App
 ### 3. Créer le bouton de bascule
 
 ```tsx
-import { Moon, Sun } from "lucide-react"
+import { Moon, Sun } from 'lucide-react'
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { useTheme } from "@/components/theme-provider"
+} from '@/components/ui/dropdown-menu'
+import { useTheme } from '@/components/theme-provider'
 
 export function ModeToggle() {
   const { setTheme } = useTheme()
@@ -229,13 +229,13 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
+        <DropdownMenuItem onClick={() => setTheme('light')}>
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
+        <DropdownMenuItem onClick={() => setTheme('dark')}>
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
+        <DropdownMenuItem onClick={() => setTheme('system')}>
           System
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -257,17 +257,17 @@ npm install remix-themes
 Créez `app/sessions.server.tsx` :
 
 ```tsx
-import { createCookieSessionStorage } from "@remix-run/node"
-import { createThemeSessionResolver } from "remix-themes"
+import { createCookieSessionStorage } from '@remix-run/node'
+import { createThemeSessionResolver } from 'remix-themes'
 
 const sessionStorage = createCookieSessionStorage({
   cookie: {
-    name: "theme",
-    path: "/",
+    name: 'theme',
+    path: '/',
     httpOnly: true,
-    sameSite: "lax",
-    secrets: ["s3cr3t"],
-    secure: process.env.NODE_ENV === "production",
+    sameSite: 'lax',
+    secrets: ['s3cr3t'],
+    secure: process.env.NODE_ENV === 'production',
   },
 })
 
@@ -279,10 +279,10 @@ export const themeSessionResolver = createThemeSessionResolver(sessionStorage)
 Dans `app/root.tsx` :
 
 ```tsx
-import clsx from "clsx"
-import { PreventFlashOnWrongTheme, ThemeProvider, useTheme } from "remix-themes"
+import clsx from 'clsx'
+import { PreventFlashOnWrongTheme, ThemeProvider, useTheme } from 'remix-themes'
 
-import { themeSessionResolver } from "./sessions.server"
+import { themeSessionResolver } from './sessions.server'
 
 // Retourner le thème depuis le session storage
 export async function loader({ request }: LoaderFunctionArgs) {
@@ -328,16 +328,16 @@ export function App() {
 ### 4. Créer le bouton de bascule
 
 ```tsx
-import { Moon, Sun } from "lucide-react"
-import { Theme, useTheme } from "remix-themes"
+import { Moon, Sun } from 'lucide-react'
+import { Theme, useTheme } from 'remix-themes'
 
-import { Button } from "./ui/button"
+import { Button } from './ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu"
+} from './ui/dropdown-menu'
 
 export function ModeToggle() {
   const [, setTheme] = useTheme()
@@ -371,33 +371,33 @@ export function ModeToggle() {
 Créez `src/components/ModeToggle.tsx` :
 
 ```tsx
-import * as React from "react"
-import { Moon, Sun } from "lucide-react"
+import * as React from 'react'
+import { Moon, Sun } from 'lucide-react'
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu'
 
 export function ModeToggle() {
   const [theme, setThemeState] = React.useState<
-    "theme-light" | "dark" | "system"
-  >("theme-light")
+    'theme-light' | 'dark' | 'system'
+  >('theme-light')
 
   React.useEffect(() => {
-    const isDarkMode = document.documentElement.classList.contains("dark")
-    setThemeState(isDarkMode ? "dark" : "theme-light")
+    const isDarkMode = document.documentElement.classList.contains('dark')
+    setThemeState(isDarkMode ? 'dark' : 'theme-light')
   }, [])
 
   React.useEffect(() => {
     const isDark =
-      theme === "dark" ||
-      (theme === "system" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches)
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark")
+      theme === 'dark' ||
+      (theme === 'system' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches)
+    document.documentElement.classList[isDark ? 'add' : 'remove']('dark')
   }, [theme])
 
   return (
@@ -410,13 +410,13 @@ export function ModeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setThemeState("theme-light")}>
+        <DropdownMenuItem onClick={() => setThemeState('theme-light')}>
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setThemeState("dark")}>
+        <DropdownMenuItem onClick={() => setThemeState('dark')}>
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setThemeState("system")}>
+        <DropdownMenuItem onClick={() => setThemeState('system')}>
           System
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -428,7 +428,7 @@ export function ModeToggle() {
 ### 2. Utiliser dans une page Astro
 
 ```astro
---- 
+---
 import '../styles/globals.css'
 import { ModeToggle } from '@/components/ModeToggle';
 ---
@@ -469,10 +469,10 @@ export function CustomThemeToggle() {
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
       className="rounded-md p-2 hover:bg-accent"
     >
-      {theme === "dark" ? <Sun /> : <Moon />}
+      {theme === 'dark' ? <Sun /> : <Moon />}
     </button>
   )
 }
@@ -481,17 +481,13 @@ export function CustomThemeToggle() {
 ### Détecter le thème actuel
 
 ```tsx
-import { useTheme } from "next-themes"
+import { useTheme } from 'next-themes'
 
 export function ThemedComponent() {
   const { theme, systemTheme } = useTheme()
-  const currentTheme = theme === "system" ? systemTheme : theme
+  const currentTheme = theme === 'system' ? systemTheme : theme
 
-  return (
-    <div>
-      Current theme: {currentTheme}
-    </div>
-  )
+  return <div>Current theme: {currentTheme}</div>
 }
 ```
 
@@ -501,9 +497,7 @@ export function ThemedComponent() {
 export function AlwaysDarkComponent() {
   return (
     <div className="dark">
-      <div className="bg-background text-foreground">
-        This is always dark
-      </div>
+      <div className="bg-background text-foreground">This is always dark</div>
     </div>
   )
 }
@@ -526,7 +520,9 @@ Ajoutez dans votre CSS :
 
 ```css
 * {
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 ```
 
@@ -577,6 +573,7 @@ Testez toujours vos composants dans les deux modes pour assurer la lisibilité.
 **Problème :** Les couleurs ne changent pas en mode sombre.
 
 **Solution :** Vérifiez que :
+
 - Les variables CSS sont définies pour `.dark`
 - `cssVariables: true` dans `components.json`
 - Le fichier `globals.css` est importé
@@ -592,5 +589,3 @@ Testez toujours vos composants dans les deux modes pour assurer la lisibilité.
 - Consultez [03-theming.md](./03-theming.md) pour personnaliser les couleurs
 - Voir [02-components.md](./02-components.md) pour les composants compatibles
 - Référez-vous à [01-installation.md](./01-installation.md) pour la configuration initiale
-
-

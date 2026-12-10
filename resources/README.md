@@ -5,9 +5,11 @@ Bienvenue dans la documentation complète de shadcn/ui ! Cette ressource regroup
 ## 📚 Table des matières
 
 ### [01 - Installation](./01-installation.md)
+
 Guide complet pour installer et configurer shadcn/ui dans votre projet.
 
 **Contenu :**
+
 - Vue d'ensemble et caractéristiques
 - Installation automatique vs manuelle
 - Configuration par framework (Next.js, Vite, Remix, Astro)
@@ -17,9 +19,11 @@ Guide complet pour installer et configurer shadcn/ui dans votre projet.
 - Dépannage
 
 ### [02 - Composants](./02-components.md)
+
 Liste exhaustive de tous les composants disponibles avec leurs commandes d'installation.
 
 **Contenu :**
+
 - Composants de base (Accordion, Alert, Avatar, Badge, Button, etc.)
 - Composants de formulaire (Calendar, Checkbox, Input, Select, etc.)
 - Composants de navigation (Breadcrumb, Menubar, Navigation Menu, Tabs, etc.)
@@ -29,9 +33,11 @@ Liste exhaustive de tous les composants disponibles avec leurs commandes d'insta
 - Exemples d'utilisation
 
 ### [03 - Theming](./03-theming.md)
+
 Guide complet pour personnaliser l'apparence de vos composants.
 
 **Contenu :**
+
 - Configuration du theming
 - Variables CSS disponibles
 - Convention de nommage
@@ -42,9 +48,11 @@ Guide complet pour personnaliser l'apparence de vos composants.
 - Styles disponibles (Default, New York)
 
 ### [04 - CLI](./04-cli.md)
+
 Documentation détaillée sur l'utilisation de la ligne de commande shadcn.
 
 **Contenu :**
+
 - Commandes principales (init, add, view, diff)
 - Options et paramètres
 - Installation depuis des registres
@@ -54,9 +62,11 @@ Documentation détaillée sur l'utilisation de la ligne de commande shadcn.
 - Dépannage
 
 ### [05 - Dark Mode](./05-dark-mode.md)
+
 Guide pour implémenter le mode sombre dans différents frameworks.
 
 **Contenu :**
+
 - Implémentation pour Next.js
 - Implémentation pour Vite (React)
 - Implémentation pour Remix
@@ -67,9 +77,11 @@ Guide pour implémenter le mode sombre dans différents frameworks.
 - Dépannage
 
 ### [06 - Monorepo](./06-monorepo.md)
+
 Configuration de shadcn/ui dans un monorepo.
 
 **Contenu :**
+
 - Structure recommandée
 - Configuration initiale
 - Configuration de components.json
@@ -83,9 +95,11 @@ Configuration de shadcn/ui dans un monorepo.
 - Dépannage
 
 ### [07 - Registry](./07-registry.md)
+
 Créer et utiliser des registres de composants personnalisés.
 
 **Contenu :**
+
 - Qu'est-ce qu'un registre ?
 - Structure d'un registre
 - Créer un registre basique
@@ -111,7 +125,7 @@ npx shadcn@latest add button card
 ### Premier composant
 
 ```tsx
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button'
 
 export default function MyComponent() {
   return <Button>Click me!</Button>
@@ -165,15 +179,19 @@ shadcn/ui n'est pas une bibliothèque de composants traditionnelle. C'est une **
 ## 🎯 Cas d'utilisation
 
 ### Projets personnels
+
 Idéal pour créer rapidement des interfaces modernes et accessibles.
 
 ### Applications d'entreprise
+
 Partagez des composants via des registres privés dans votre monorepo.
 
 ### Bibliothèques de composants
+
 Créez et distribuez votre propre design system.
 
 ### Prototypage rapide
+
 Utilisez les composants pré-construits pour valider rapidement vos idées.
 
 ## 🔗 Liens utiles
@@ -236,6 +254,7 @@ R: Oui, installez uniquement ce dont vous avez besoin.
 ## 📞 Contact
 
 Pour toute question ou suggestion concernant cette documentation :
+
 - Ouvrez une issue sur GitHub
 - Contactez l'équipe shadcn/ui
 - Rejoignez la communauté Discord
@@ -247,5 +266,3 @@ Pour toute question ou suggestion concernant cette documentation :
 **Auteur de la documentation :** Documentation générée via Context7
 
 Bonne utilisation de shadcn/ui ! 🎉
-
-

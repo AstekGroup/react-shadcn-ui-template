@@ -33,20 +33,24 @@ This template is designed to be cloned and integrated into monorepo projects or 
 This project has the Shadcn UI MCP server configured. You can add components using:
 
 ### Via MCP Server (Recommended)
+
 Use the shadcn-ui MCP server tools available in your AI environment
 
 ### Via CLI
+
 ```bash
 pnpm dlx shadcn@latest add [component-name]
 ```
 
 Examples:
+
 ```bash
 pnpm dlx shadcn@latest add button
 pnpm dlx shadcn@latest add card table
 ```
 
 ### Available Components
+
 All Shadcn UI components are available. Check the documentation in `/resources` for the full list.
 
 ## Code Style
@@ -112,6 +116,7 @@ resources/             # Shadcn UI documentation
 5. Export components as named exports
 
 Example:
+
 ```tsx
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -152,6 +157,7 @@ The template includes full dark mode support:
 ### Theming Variables
 
 CSS variables are defined in `src/index.css`:
+
 - Light mode: `:root`
 - Dark mode: `.dark`
 
@@ -160,27 +166,35 @@ Colors use the `oklch` color space for better consistency.
 ## Testing Instructions
 
 ### Type Checking
+
 ```bash
 pnpm type-check
 ```
+
 Fix any TypeScript errors before committing.
 
 ### Linting
+
 ```bash
 pnpm lint
 ```
+
 ESLint will check for code quality issues.
 
 ### Formatting
+
 ```bash
 pnpm format
 ```
+
 Prettier will format all source files.
 
 ### Build Test
+
 ```bash
 pnpm build
 ```
+
 Ensure production build succeeds without errors.
 
 ## Building for Production
@@ -259,7 +273,8 @@ VITE_ENABLE_ANALYTICS=true
 VITE_ENABLE_DEBUG=false
 ```
 
-**Important:** 
+**Important:**
+
 - Variables must be prefixed with `VITE_` to be exposed
 - Never commit `.env` files with sensitive data
 - Use `.env.example` for documentation
@@ -383,6 +398,7 @@ Comprehensive documentation is available in `/resources`:
 Types: feat, fix, docs, style, refactor, test, chore
 
 Example:
+
 ```
 feat: add user profile component
 
@@ -396,6 +412,7 @@ Closes #123
 ## Support
 
 For issues with:
+
 - **Vite:** https://vitejs.dev/
 - **React:** https://react.dev/
 - **Shadcn UI:** https://ui.shadcn.com/
@@ -404,4 +421,3 @@ For issues with:
 ## License
 
 MIT License - Free to use in commercial and personal projects.
-

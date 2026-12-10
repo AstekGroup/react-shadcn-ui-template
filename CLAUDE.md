@@ -42,12 +42,12 @@ Components are installed to `src/components/ui/`. The Shadcn MCP server is confi
 
 4 interchangeable layouts, selectable via `?layout=` query param:
 
-| Layout | File | Description |
-|--------|------|-------------|
+| Layout    | File                 | Description                                               |
+| --------- | -------------------- | --------------------------------------------------------- |
 | `sidebar` | `sidebar-layout.tsx` | Traditional sidebar + header (default for dashboard/saas) |
-| `topbar` | `topbar-layout.tsx` | Horizontal top navigation (default for e-commerce) |
-| `minimal` | `minimal-layout.tsx` | Centered, no nav (auth, errors) |
-| `landing` | `landing-layout.tsx` | Marketing header + footer (default for landing) |
+| `topbar`  | `topbar-layout.tsx`  | Horizontal top navigation (default for e-commerce)        |
+| `minimal` | `minimal-layout.tsx` | Centered, no nav (auth, errors)                           |
+| `landing` | `landing-layout.tsx` | Marketing header + footer (default for landing)           |
 
 `KitLayoutResolver` reads `?layout=` from URL, falls back to kit's `defaultLayout`.
 
@@ -55,26 +55,26 @@ Components are installed to `src/components/ui/`. The Shadcn MCP server is confi
 
 Each kit is self-contained with its own data, components, pages, and manifest:
 
-| Kit | Path | Layout | Description |
-|-----|------|--------|-------------|
-| Dashboard | `/kit/dashboard` | sidebar | Admin dashboard with analytics |
-| SaaS | `/kit/saas` | sidebar | SaaS app with users, billing |
-| E-commerce | `/kit/ecommerce` | topbar | Store with products, cart, orders |
-| Landing | `/kit/landing` | landing | Marketing page with pricing, FAQ |
+| Kit        | Path             | Layout  | Description                       |
+| ---------- | ---------------- | ------- | --------------------------------- |
+| Dashboard  | `/kit/dashboard` | sidebar | Admin dashboard with analytics    |
+| SaaS       | `/kit/saas`      | sidebar | SaaS app with users, billing      |
+| E-commerce | `/kit/ecommerce` | topbar  | Store with products, cart, orders |
+| Landing    | `/kit/landing`   | landing | Marketing page with pricing, FAQ  |
 
 Kit manifest structure: `{ id, label, description, icon, defaultLayout, basePath, nav, routes }`
 
 ### Shared Pages (`src/pages/`)
 
-| Page | Path | Description |
-|------|------|-------------|
-| Login | `/auth/login` | Email/password login form |
-| Signup | `/auth/signup` | Registration form |
-| Forgot Password | `/auth/forgot-password` | Password reset |
-| Settings | `/kit/*/settings` | Tabbed settings (general, profile, notifications) |
-| Profile | `/kit/*/profile` | User profile page |
-| 404 | `/error/404` | Not found |
-| 500 | `/error/500` | Server error |
+| Page            | Path                    | Description                                       |
+| --------------- | ----------------------- | ------------------------------------------------- |
+| Login           | `/auth/login`           | Email/password login form                         |
+| Signup          | `/auth/signup`          | Registration form                                 |
+| Forgot Password | `/auth/forgot-password` | Password reset                                    |
+| Settings        | `/kit/*/settings`       | Tabbed settings (general, profile, notifications) |
+| Profile         | `/kit/*/profile`        | User profile page                                 |
+| 404             | `/error/404`            | Not found                                         |
+| 500             | `/error/500`            | Server error                                      |
 
 ### Showcase (`src/showcase/`)
 
@@ -90,19 +90,19 @@ Root route (`/`) renders a gallery of all kits and shared pages with navigation.
 
 ### Key Directories
 
-| Path | Purpose |
-|------|---------|
+| Path                 | Purpose                                                   |
+| -------------------- | --------------------------------------------------------- |
 | `src/components/ui/` | Shadcn UI primitives (auto-generated, avoid manual edits) |
-| `src/components/` | Shared app components (mode-toggle, theme-provider) |
-| `src/layouts/` | 4 interchangeable layout components |
-| `src/pages/` | Shared pages (auth, settings, profile, errors) |
-| `src/kits/` | 4 self-contained starter kits |
-| `src/showcase/` | Showcase gallery shell |
-| `src/styles/` | Visual style variants and provider |
-| `src/lib/router.tsx` | React Router configuration |
-| `src/lib/utils.ts` | `cn()` utility (clsx + tailwind-merge) |
-| `src/hooks/` | Custom hooks (e.g., `use-mobile.ts` — 768px breakpoint) |
-| `resources/` | Shadcn UI documentation files |
+| `src/components/`    | Shared app components (mode-toggle, theme-provider)       |
+| `src/layouts/`       | 4 interchangeable layout components                       |
+| `src/pages/`         | Shared pages (auth, settings, profile, errors)            |
+| `src/kits/`          | 4 self-contained starter kits                             |
+| `src/showcase/`      | Showcase gallery shell                                    |
+| `src/styles/`        | Visual style variants and provider                        |
+| `src/lib/router.tsx` | React Router configuration                                |
+| `src/lib/utils.ts`   | `cn()` utility (clsx + tailwind-merge)                    |
+| `src/hooks/`         | Custom hooks (e.g., `use-mobile.ts` — 768px breakpoint)   |
+| `resources/`         | Shadcn UI documentation files                             |
 
 ## URL Query Parameters
 

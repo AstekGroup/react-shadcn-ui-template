@@ -1,6 +1,7 @@
 # PROJECT_VIBE_CONF
 
 ## Type de Projet
+
 **Template / Sandbox**
 
 Ce projet est un **template** conçu pour être réutilisé dans différents contextes. Il sert de base pour démarrer rapidement des projets React avec Shadcn UI.
@@ -15,6 +16,7 @@ Ce projet est un **template** conçu pour être réutilisé dans différents con
 ## Description
 
 Template React moderne avec :
+
 - React 19.2.4
 - Vite 7.3.1
 - TypeScript 5.9.3 (strict mode)
@@ -26,6 +28,7 @@ Template React moderne avec :
 ## Objectif
 
 Fournir un point de départ robuste et prêt pour la production pour les applications React, avec :
+
 - Composants UI accessibles et personnalisables
 - Configuration TypeScript stricte
 - Support dark mode natif
@@ -35,6 +38,7 @@ Fournir un point de départ robuste et prêt pour la production pour les applica
 ## Utilisation
 
 Ce template peut être :
+
 1. Cloné directement dans un nouveau projet
 2. Intégré dans un monorepo
 3. Utilisé comme référence pour de nouveaux projets
@@ -44,6 +48,7 @@ Ce template peut être :
 ✅ **Complet et prêt à l'emploi**
 
 Toutes les étapes du DEVPLAN ont été réalisées :
+
 - [x] Initialisation Vite + React + TypeScript
 - [x] Configuration TypeScript strict avec alias
 - [x] Installation et configuration Tailwind CSS v4
@@ -60,6 +65,7 @@ Toutes les étapes du DEVPLAN ont été réalisées :
 ## Documentation
 
 Documentation complète disponible :
+
 - `README.md` - Guide principal et quick start
 - `AGENTS.md` - Instructions pour agents IA
 - `resources/` - Documentation Shadcn UI complète
@@ -93,7 +99,7 @@ Documentation complète disponible :
 ## Contact / Support
 
 Pour toute question ou amélioration, référez-vous à :
+
 - Documentation interne dans `/resources`
 - AGENTS.md pour contexte IA
 - README.md pour guide utilisateur
-

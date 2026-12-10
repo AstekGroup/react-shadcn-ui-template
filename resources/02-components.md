@@ -13,14 +13,17 @@ npx shadcn@latest add [nom-du-composant]
 ## Composants de base
 
 ### Accordion
+
 Panneau extensible/réductible pour organiser le contenu.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add accordion
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-accordion
 ```
@@ -28,9 +31,11 @@ npm install @radix-ui/react-accordion
 ---
 
 ### Alert
+
 Message d'information, d'avertissement ou d'erreur.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add alert
 ```
@@ -38,14 +43,17 @@ npx shadcn@latest add alert
 ---
 
 ### Alert Dialog
+
 Boîte de dialogue modale pour les confirmations importantes.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add alert-dialog
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-alert-dialog
 ```
@@ -53,14 +61,17 @@ npm install @radix-ui/react-alert-dialog
 ---
 
 ### Aspect Ratio
+
 Maintient un ratio d'aspect cohérent pour le contenu.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add aspect-ratio
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-aspect-ratio
 ```
@@ -68,14 +79,17 @@ npm install @radix-ui/react-aspect-ratio
 ---
 
 ### Avatar
+
 Image de profil utilisateur avec fallback.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add avatar
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-avatar
 ```
@@ -83,9 +97,11 @@ npm install @radix-ui/react-avatar
 ---
 
 ### Badge
+
 Petit élément pour afficher un statut ou une catégorie.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add badge
 ```
@@ -93,9 +109,11 @@ npx shadcn@latest add badge
 ---
 
 ### Breadcrumb
+
 Navigation fil d'Ariane.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add breadcrumb
 ```
@@ -103,14 +121,17 @@ npx shadcn@latest add breadcrumb
 ---
 
 ### Button
+
 Bouton interactif avec plusieurs variantes.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add button
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-slot
 ```
@@ -118,14 +139,17 @@ npm install @radix-ui/react-slot
 ---
 
 ### Button Group
+
 Groupe de boutons liés.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add button-group
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-slot
 ```
@@ -133,20 +157,24 @@ npm install @radix-ui/react-slot
 ---
 
 ### Calendar
+
 Sélecteur de date interactif.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add calendar
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install react-day-picker date-fns
 ```
 
 **Mise à jour :**
 Après mise à jour, installez les nouveaux blocs :
+
 ```bash
 npx shadcn@latest add calendar-02
 ```
@@ -154,9 +182,11 @@ npx shadcn@latest add calendar-02
 ---
 
 ### Card
+
 Conteneur avec en-tête, contenu et pied de page.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add card
 ```
@@ -164,14 +194,17 @@ npx shadcn@latest add card
 ---
 
 ### Carousel
+
 Carrousel d'images ou de contenu.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add carousel
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install embla-carousel-react
 ```
@@ -179,20 +212,24 @@ npm install embla-carousel-react
 ---
 
 ### Chart
+
 Composants de graphiques basés sur Recharts.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add chart
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install recharts
 ```
 
 **CSS supplémentaire :**
 Ajoutez à `app/globals.css` :
+
 ```css
 @layer base {
   :root {
@@ -214,17 +251,18 @@ Ajoutez à `app/globals.css` :
 ```
 
 **Configuration :**
+
 ```tsx
-import { type ChartConfig } from "@/components/ui/chart"
+import { type ChartConfig } from '@/components/ui/chart'
 
 const chartConfig = {
   desktop: {
-    label: "Desktop",
-    color: "#2563eb",
+    label: 'Desktop',
+    color: '#2563eb',
   },
   mobile: {
-    label: "Mobile",
-    color: "#60a5fa",
+    label: 'Mobile',
+    color: '#60a5fa',
   },
 } satisfies ChartConfig
 ```
@@ -232,14 +270,17 @@ const chartConfig = {
 ---
 
 ### Checkbox
+
 Case à cocher avec état indéterminé.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add checkbox
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-checkbox
 ```
@@ -247,14 +288,17 @@ npm install @radix-ui/react-checkbox
 ---
 
 ### Collapsible
+
 Contenu réductible/extensible.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add collapsible
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-collapsible
 ```
@@ -262,14 +306,17 @@ npm install @radix-ui/react-collapsible
 ---
 
 ### Command
+
 Palette de commandes recherchable.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add command
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install cmdk
 ```
@@ -277,14 +324,17 @@ npm install cmdk
 ---
 
 ### Context Menu
+
 Menu contextuel au clic droit.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add context-menu
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-context-menu
 ```
@@ -292,14 +342,17 @@ npm install @radix-ui/react-context-menu
 ---
 
 ### Dialog
+
 Boîte de dialogue modale.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add dialog
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-dialog
 ```
@@ -307,14 +360,17 @@ npm install @radix-ui/react-dialog
 ---
 
 ### Drawer
+
 Panneau coulissant depuis le bord de l'écran.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add drawer
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install vaul
 ```
@@ -322,14 +378,17 @@ npm install vaul
 ---
 
 ### Dropdown Menu
+
 Menu déroulant contextuel.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add dropdown-menu
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-dropdown-menu
 ```
@@ -337,9 +396,11 @@ npm install @radix-ui/react-dropdown-menu
 ---
 
 ### Empty
+
 État vide avec illustration.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add empty
 ```
@@ -347,9 +408,11 @@ npx shadcn@latest add empty
 ---
 
 ### Field
+
 Champ de formulaire avec label et description.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add field
 ```
@@ -357,14 +420,17 @@ npx shadcn@latest add field
 ---
 
 ### Form
+
 Formulaire avec validation (React Hook Form + Zod).
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add form
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-label @radix-ui/react-slot react-hook-form @hookform/resolvers zod
 ```
@@ -372,14 +438,17 @@ npm install @radix-ui/react-label @radix-ui/react-slot react-hook-form @hookform
 ---
 
 ### Hover Card
+
 Carte affichée au survol.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add hover-card
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-hover-card
 ```
@@ -387,9 +456,11 @@ npm install @radix-ui/react-hover-card
 ---
 
 ### Input
+
 Champ de saisie texte.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add input
 ```
@@ -397,9 +468,11 @@ npx shadcn@latest add input
 ---
 
 ### Input Group
+
 Groupe de champs de saisie.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add input-group
 ```
@@ -407,32 +480,36 @@ npx shadcn@latest add input-group
 ---
 
 ### Input OTP
+
 Champ de saisie pour codes OTP.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add input-otp
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install input-otp
 ```
 
 **Configuration Tailwind :**
 Ajoutez à `tailwind.config.js` :
+
 ```javascript
 module.exports = {
   theme: {
     extend: {
       keyframes: {
-        "caret-blink": {
-          "0%,70%,100%": { opacity: "1" },
-          "20%,50%": { opacity: "0" },
+        'caret-blink': {
+          '0%,70%,100%': { opacity: '1' },
+          '20%,50%': { opacity: '0' },
         },
       },
       animation: {
-        "caret-blink": "caret-blink 1.25s ease-out infinite",
+        'caret-blink': 'caret-blink 1.25s ease-out infinite',
       },
     },
   },
@@ -442,9 +519,11 @@ module.exports = {
 ---
 
 ### Item
+
 Élément de liste générique.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add item
 ```
@@ -452,9 +531,11 @@ npx shadcn@latest add item
 ---
 
 ### Kbd
+
 Représentation visuelle de touches clavier.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add kbd
 ```
@@ -462,14 +543,17 @@ npx shadcn@latest add kbd
 ---
 
 ### Label
+
 Label pour les champs de formulaire.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add label
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-label
 ```
@@ -477,14 +561,17 @@ npm install @radix-ui/react-label
 ---
 
 ### Menubar
+
 Barre de menu horizontale.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add menubar
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-menubar
 ```
@@ -492,9 +579,11 @@ npm install @radix-ui/react-menubar
 ---
 
 ### Native Select
+
 Sélecteur natif HTML.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add native-select
 ```
@@ -502,14 +591,17 @@ npx shadcn@latest add native-select
 ---
 
 ### Navigation Menu
+
 Menu de navigation principal.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add navigation-menu
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-navigation-menu
 ```
@@ -517,9 +609,11 @@ npm install @radix-ui/react-navigation-menu
 ---
 
 ### Pagination
+
 Navigation paginée.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add pagination
 ```
@@ -527,14 +621,17 @@ npx shadcn@latest add pagination
 ---
 
 ### Popover
+
 Fenêtre contextuelle positionnée.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add popover
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-popover
 ```
@@ -542,14 +639,17 @@ npm install @radix-ui/react-popover
 ---
 
 ### Progress
+
 Barre de progression.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add progress
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-progress
 ```
@@ -557,14 +657,17 @@ npm install @radix-ui/react-progress
 ---
 
 ### Radio Group
+
 Groupe de boutons radio.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add radio-group
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-radio-group
 ```
@@ -572,14 +675,17 @@ npm install @radix-ui/react-radio-group
 ---
 
 ### Resizable
+
 Panneaux redimensionnables.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add resizable
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install react-resizable-panels
 ```
@@ -587,14 +693,17 @@ npm install react-resizable-panels
 ---
 
 ### Scroll Area
+
 Zone de défilement stylisée.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add scroll-area
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-scroll-area
 ```
@@ -602,14 +711,17 @@ npm install @radix-ui/react-scroll-area
 ---
 
 ### Select
+
 Menu de sélection déroulant.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add select
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-select
 ```
@@ -617,14 +729,17 @@ npm install @radix-ui/react-select
 ---
 
 ### Separator
+
 Ligne de séparation visuelle.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add separator
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-separator
 ```
@@ -632,14 +747,17 @@ npm install @radix-ui/react-separator
 ---
 
 ### Sheet
+
 Panneau latéral modal.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add sheet
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-dialog
 ```
@@ -647,15 +765,18 @@ npm install @radix-ui/react-dialog
 ---
 
 ### Sidebar
+
 Barre latérale de navigation.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add sidebar
 ```
 
 **CSS supplémentaire :**
 Ajoutez à `app/globals.css` :
+
 ```css
 @layer base {
   :root {
@@ -685,9 +806,11 @@ Ajoutez à `app/globals.css` :
 ---
 
 ### Skeleton
+
 Indicateur de chargement.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add skeleton
 ```
@@ -695,14 +818,17 @@ npx shadcn@latest add skeleton
 ---
 
 ### Slider
+
 Curseur de sélection numérique.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add slider
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-slider
 ```
@@ -710,21 +836,25 @@ npm install @radix-ui/react-slider
 ---
 
 ### Sonner
+
 Notifications toast élégantes.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add sonner
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install sonner next-themes
 ```
 
 **Intégration :**
+
 ```tsx
-import { Toaster } from "@/components/ui/sonner"
+import { Toaster } from '@/components/ui/sonner'
 
 export default function RootLayout({ children }) {
   return (
@@ -741,9 +871,11 @@ export default function RootLayout({ children }) {
 ---
 
 ### Spinner
+
 Indicateur de chargement rotatif.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add spinner
 ```
@@ -751,14 +883,17 @@ npx shadcn@latest add spinner
 ---
 
 ### Switch
+
 Interrupteur on/off.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add switch
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-switch
 ```
@@ -766,14 +901,17 @@ npm install @radix-ui/react-switch
 ---
 
 ### Table
+
 Table de données.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add table
 ```
 
 **Avec TanStack React Table :**
+
 ```bash
 npx shadcn@latest add table
 npm install @tanstack/react-table
@@ -782,14 +920,17 @@ npm install @tanstack/react-table
 ---
 
 ### Tabs
+
 Onglets de navigation.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add tabs
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-tabs
 ```
@@ -797,9 +938,11 @@ npm install @radix-ui/react-tabs
 ---
 
 ### Textarea
+
 Zone de texte multiligne.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add textarea
 ```
@@ -807,21 +950,25 @@ npx shadcn@latest add textarea
 ---
 
 ### Toast
+
 Notifications temporaires.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add toast
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-toast
 ```
 
 **Intégration :**
+
 ```tsx
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from '@/components/ui/toaster'
 
 export default function RootLayout({ children }) {
   return (
@@ -838,14 +985,17 @@ export default function RootLayout({ children }) {
 ---
 
 ### Toggle
+
 Bouton bascule.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add toggle
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-toggle
 ```
@@ -853,14 +1003,17 @@ npm install @radix-ui/react-toggle
 ---
 
 ### Toggle Group
+
 Groupe de boutons bascule.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add toggle-group
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-toggle-group
 ```
@@ -868,14 +1021,17 @@ npm install @radix-ui/react-toggle-group
 ---
 
 ### Tooltip
+
 Info-bulle au survol.
 
 **Installation :**
+
 ```bash
 npx shadcn@latest add tooltip
 ```
 
 **Installation manuelle :**
+
 ```bash
 npm install @radix-ui/react-tooltip
 ```
@@ -910,7 +1066,7 @@ import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarTrigger,
-} from "@/components/ui/menubar"
+} from '@/components/ui/menubar'
 ```
 
 ## Ressources supplémentaires
@@ -918,5 +1074,3 @@ import {
 - Consultez [03-theming.md](./03-theming.md) pour personnaliser l'apparence des composants
 - Voir [04-cli.md](./04-cli.md) pour les commandes CLI avancées
 - Référez-vous à [05-dark-mode.md](./05-dark-mode.md) pour implémenter le mode sombre
-
-
