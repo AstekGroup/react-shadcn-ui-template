@@ -28,7 +28,8 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "scripts",
-    "tests/contract/source-guards.test.ts"
+    "tests/contract/source-guards.test.ts",
+    "tests/contract/root-types.test.ts"
   ],
   // Template of the throwaway project of check:pkg (type-checked there).
   "exclude": ["scripts/consumer"]
