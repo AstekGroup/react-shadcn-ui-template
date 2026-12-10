@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { buildAppRoutes } from './create-router'
+import { ShowcaseBackLinkOutlet } from '@/showcase/components/back-to-showcase'
 
 // Showcase shell (app-only — not part of the published library)
 const ShowcaseHome = lazy(() =>
@@ -50,5 +51,10 @@ export const router = createBrowserRouter([
   { path: '/showcase/styles/:styleId', element: <StylePreview /> },
   // Shared template routes (kits, auth, settings, profile, errors, catch-all).
   // Single source of truth — also published via the library's createAppRouter.
-  ...buildAppRoutes({ includeHome: false }),
+  // The "Showcase" button is injected here so the published layouts stay
+  // free of any showcase code.
+  {
+    element: <ShowcaseBackLinkOutlet />,
+    children: buildAppRoutes({ includeHome: false }),
+  },
 ])

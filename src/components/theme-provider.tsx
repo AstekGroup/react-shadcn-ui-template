@@ -1,6 +1,14 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 
 export type Theme = 'dark' | 'light' | 'system'
+export type ResolvedTheme = 'dark' | 'light'
 
 type ThemeProviderProps = {
   children: React.ReactNode
@@ -10,15 +18,39 @@ type ThemeProviderProps = {
 
 type ThemeProviderState = {
   theme: Theme
+  /** The theme actually applied: 'system' resolved against the OS setting. */
+  resolvedTheme: ResolvedTheme
   setTheme: (theme: Theme) => void
 }
 
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
 const initialState: ThemeProviderState = {
   theme: 'system',
+  resolvedTheme: 'light',
   setTheme: () => null,
 }
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
+
+function isTheme(value: unknown): value is Theme {
+  return value === 'light' || value === 'dark' || value === 'system'
+}
+
+function readStoredTheme(storageKey: string, fallback: Theme): Theme {
+  try {
+    const stored = window.localStorage.getItem(storageKey)
+    return isTheme(stored) ? stored : fallback
+  } catch {
+    // No window (SSR) or storage blocked (privacy mode, sandboxed iframe).
+    return fallback
+  }
+}
+
+function getSystemTheme(): ResolvedTheme {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'light'
+  return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light'
+}
 
 export function ThemeProvider({
   children,
@@ -26,35 +58,48 @@ export function ThemeProvider({
   storageKey = 'vite-ui-theme',
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
+  const [theme, setThemeState] = useState<Theme>(() =>
+    readStoredTheme(storageKey, defaultTheme)
   )
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme)
+
+  // Follow OS changes while the theme is 'system'.
+  useEffect(() => {
+    if (theme !== 'system' || !window.matchMedia) return
+
+    const query = window.matchMedia(DARK_QUERY)
+    const onChange = () => setSystemTheme(query.matches ? 'dark' : 'light')
+    onChange()
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [theme])
+
+  const resolvedTheme: ResolvedTheme = theme === 'system' ? systemTheme : theme
 
   useEffect(() => {
     const root = window.document.documentElement
 
     root.classList.remove('light', 'dark')
+    root.classList.add(resolvedTheme)
+    root.style.colorScheme = resolvedTheme
+  }, [resolvedTheme])
 
-    if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
-        ? 'dark'
-        : 'light'
-
-      root.classList.add(systemTheme)
-      return
-    }
-
-    root.classList.add(theme)
-  }, [theme])
-
-  const value = {
-    theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
-      setTheme(theme)
+  const setTheme = useCallback(
+    (next: Theme) => {
+      try {
+        window.localStorage.setItem(storageKey, next)
+      } catch {
+        // Storage unavailable: the theme still applies for this session.
+      }
+      setThemeState(next)
     },
-  }
+    [storageKey]
+  )
+
+  const value = useMemo(
+    () => ({ theme, resolvedTheme, setTheme }),
+    [theme, resolvedTheme, setTheme]
+  )
 
   return (
     <ThemeProviderContext.Provider {...props} value={value}>

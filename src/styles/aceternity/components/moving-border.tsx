@@ -75,7 +75,7 @@ export const MovingBorder = ({
           />
           <defs>
             <radialGradient id="gradient">
-              <stop stopColor="hsl(var(--primary))" offset="0%" />
+              <stop style={{ stopColor: 'var(--primary)' }} offset="0%" />
               <stop stopColor="transparent" offset="100%" />
             </radialGradient>
           </defs>

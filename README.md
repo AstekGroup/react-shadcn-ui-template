@@ -98,34 +98,40 @@ pnpm format           # Format code with Prettier
 The template includes a comprehensive dashboard with:
 
 ### 📊 Statistics Cards
+
 - Total Revenue
 - Subscriptions
 - Sales
 - Active Users
 
 ### 📈 Analytics
+
 - Interactive charts with Recharts
 - Bar charts for desktop/mobile data
 - Responsive data visualization
 
 ### 📋 Recent Activity
+
 - Sales list with customer details
 - Avatar components
 - Transaction amounts
 
 ### 💳 Transactions Table
+
 - Invoice tracking
 - Status badges
 - Payment methods
 - Sortable columns
 
 ### ⚡ Quick Actions
+
 - Create new project
 - Add team members
 - Generate reports
 - Settings access
 
 ### 🎨 UI Components
+
 - Sidebar navigation
 - Breadcrumbs
 - Tabs for content organization
@@ -137,6 +143,7 @@ The template includes a comprehensive dashboard with:
 ## 🌓 Dark Mode
 
 Full dark mode support with:
+
 - System preference detection
 - Manual theme toggle
 - Theme persistence in localStorage
@@ -144,6 +151,30 @@ Full dark mode support with:
 - All components dark mode compatible
 
 Toggle dark mode using the button in the header (top right).
+
+`useTheme()` returns `theme` (`'light' | 'dark' | 'system'`), `resolvedTheme` (`'light' | 'dark'`, with `'system'` resolved against the OS) and `setTheme`.
+
+### Avoiding the flash of the wrong theme
+
+`ThemeProvider` applies the theme after React mounts, so a dark-mode user can see a white flash on load. Copy this blocking script into the `<head>` of your `index.html` (before your app script). The key (`vite-ui-theme` here) **must match the `storageKey` you pass to `ThemeProvider`**:
+
+```html
+<script>
+  ;(function () {
+    try {
+      var t = localStorage.getItem('vite-ui-theme')
+      if (t !== 'light' && t !== 'dark') t = 'system'
+      var dark =
+        t === 'dark' ||
+        (t === 'system' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches)
+      var r = document.documentElement
+      r.classList.add(dark ? 'dark' : 'light')
+      r.style.colorScheme = dark ? 'dark' : 'light'
+    } catch (e) {}
+  })()
+</script>
+```
 
 ## 📦 Adding Components
 
@@ -162,6 +193,7 @@ pnpm dlx shadcn@latest add card table dialog
 ### Available Components
 
 Over 50+ components available including:
+
 - Forms: Input, Select, Textarea, Checkbox, Radio
 - Data Display: Table, Card, Badge, Avatar
 - Navigation: Tabs, Breadcrumb, Sidebar, Menu
@@ -194,6 +226,7 @@ Edit CSS variables in `src/index.css`:
 ### Component Styling
 
 All components use Tailwind CSS. Customize by:
+
 1. Modifying utility classes directly
 2. Editing component variants
 3. Overriding CSS variables
