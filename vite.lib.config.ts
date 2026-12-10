@@ -48,9 +48,8 @@ export default defineConfig({
     dts({
       tsconfigPath: './tsconfig.lib.json',
       entryRoot: 'src',
-      outDir: 'dist',
+      outDirs: 'dist',
       insertTypesEntry: true,
-      rollupTypes: false,
     }),
     {
       // Ship the raw design-system primitives (NOT Tailwind-compiled). The

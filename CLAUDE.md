@@ -12,14 +12,19 @@ Features 4 starter kits, 4 interchangeable layouts, shared pages (auth, settings
 
 ```bash
 pnpm dev          # Dev server at http://localhost:5173
-pnpm build        # TypeScript check + Vite production build
-pnpm lint         # ESLint (ts,tsx files)
+pnpm verify       # The oracle: format:check, lint, type-check, test, build, check:pkg, smoke (stops at the first failure)
+pnpm format:check # Prettier check (pnpm format to fix)
+pnpm lint         # ESLint, typed rules + jsx-a11y, zero warnings allowed
 pnpm type-check   # TypeScript strict mode check
-pnpm format       # Prettier format src/**/*.{ts,tsx,css,md}
+pnpm test         # Vitest (unit and component tests, src/**/*.test.tsx and tests/)
+pnpm build        # TypeScript check + Vite production build of the showcase (dist-showcase/)
+pnpm check:pkg    # build:lib, contract guards on dist, publint, attw, consumption test of the packed tarball
+pnpm smoke        # Playwright + axe on the built showcase (needs pnpm build first), port 4183 (SMOKE_PORT)
 pnpm preview      # Preview production build
 ```
 
-No test framework is configured yet.
+Tests, smoke test and package checks are described in `scripts/` and `e2e/`;
+CI (`.github/workflows/ci.yml`) runs the same scripts.
 
 ## Adding Shadcn UI Components
 
