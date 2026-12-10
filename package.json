@@ -89,7 +89,9 @@
     "verify": "pnpm format:check && pnpm lint && pnpm type-check && pnpm test && pnpm build && pnpm check:pkg && pnpm smoke",
     "preview": "vite preview",
     "prepare": "husky",
-    "prepublishOnly": "pnpm build:lib"
+    "prepublishOnly": "pnpm build:lib",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
   },
   "peerDependencies": {
     "react": ">=19.0.0",
@@ -122,6 +124,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "^3.1.0",
     "@commitlint/cli": "^21.1.0",
     "@commitlint/config-conventional": "^21.1.0",
     "@eslint/js": "^10.0.1",
