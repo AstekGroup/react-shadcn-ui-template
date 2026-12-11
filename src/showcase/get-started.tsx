@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 
 const REPO_URL = 'https://github.com/AstekGroup/react-shadcn-ui-template'
+const PACKAGE = '@astekgroup/react-shadcn-ui-template'
 
 type KitId = 'dashboard' | 'saas' | 'ecommerce' | 'landing'
 type StyleId =
@@ -107,137 +108,110 @@ const styles: StyleOption[] = [
   },
 ]
 
-const layoutFileMap: Record<KitId, string> = {
-  dashboard: 'src/layouts/sidebar-layout.tsx',
-  saas: 'src/layouts/sidebar-layout.tsx',
-  ecommerce: 'src/layouts/topbar-layout.tsx',
-  landing: 'src/layouts/landing-layout.tsx',
-}
-
-function buildSparseCheckoutPaths(kitId: KitId, styleId: StyleId): string[] {
-  const paths: string[] = [
-    // Config files
-    'package.json',
-    'tsconfig.json',
-    'tsconfig.app.json',
-    'vite.config.ts',
-    'index.html',
-    'components.json',
-    '.eslintrc*',
-    'eslint.config*',
-    // Source base
-    'src/index.css',
-    'src/main.tsx',
-    // Shared source dirs
-    'src/components',
-    'src/lib',
-    'src/hooks',
-    'src/pages',
-    // Style system
-    'src/styles/types.ts',
-    'src/styles/registry.ts',
-    'src/styles/provider.tsx',
-    'src/styles/index.ts',
-    'src/styles/default',
-    // Layouts
-    'src/layouts/kit-layout-resolver.tsx',
-    'src/layouts/minimal-layout.tsx',
-    layoutFileMap[kitId],
-    // Selected kit
-    `src/kits/_types.ts`,
-    `src/kits/${kitId}`,
-  ]
-
-  if (styleId !== 'default') {
-    paths.push(`src/styles/${styleId}`)
-  }
-
-  return paths
-}
-
 function buildPrompt(kit: KitOption, style: StyleOption): string {
-  const paths = buildSparseCheckoutPaths(kit.id, style.id)
-  const sparseSetArgs = paths.map((p) => `  ${p}`).join(' \\\n')
-
   const styleNote =
     style.id === 'default'
-      ? 'No extra style library — pure Shadcn UI components.'
-      : `Visual style: **${style.label}** (see \`src/styles/${style.id}/\` for animated components)`
+      ? 'No extra style: pure shadcn UI components.'
+      : `Visual style: **${style.label}**. It is a showcase variation (\`?style=${style.id}\`): it is not exported by the package, so treat it as a visual reference to reproduce in the project.`
 
-  const deps =
-    style.id === 'default'
-      ? ''
-      : style.id === 'react-bits'
-        ? '\n# React Bits uses motion/react (already in package.json)'
-        : style.id === 'magic-ui'
-          ? '\n# Magic UI uses motion/react (already in package.json)'
-          : style.id === 'aceternity'
-            ? '\n# Aceternity uses motion/react (already in package.json)'
-            : '\n# Animate UI uses motion/react (already in package.json)'
+  return `# Setup: ${kit.label} Kit with ${PACKAGE}
 
-  return `# Setup: ${kit.label} Kit + ${style.label} Style
-
-I want to set up a **${kit.label}** starter kit with the **${style.label}** visual style
-from the AstekGroup react-shadcn-ui template repository.
+I want to use the **${kit.label}** starter kit of the library \`${PACKAGE}\`
+in my Vite + React project (React 19, React Router 7, Tailwind CSS 4).
 
 Repository: ${REPO_URL}
 
-## Step 1 — Sparse-checkout (download only the files I need)
+## Step 1: Install the package from GitHub Packages
 
-Run these commands to clone only the relevant files without downloading
-the entire showcase portal:
+Add the registry of the scope to my project \`.npmrc\`. The token comes from the
+environment: never write its value in a file or in this conversation (it is a
+personal access token with the \`read:packages\` scope).
 
-\`\`\`bash
-# Clone without checking out files
-git clone --no-checkout --filter=blob:none ${REPO_URL} .tmp-template
-cd .tmp-template
-
-# Enable sparse-checkout in cone mode
-git sparse-checkout init --cone
-
-# Select only the files needed for ${kit.label} + ${style.label}
-git sparse-checkout set \\
-${sparseSetArgs}
-
-# Checkout the main branch
-git checkout main
+\`\`\`ini
+@astekgroup:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}
 \`\`\`
 
-## Step 2 — Copy files into my project
-
-Copy the contents of \`.tmp-template\` into my project root, then delete the temp folder:
-
 \`\`\`bash
-cp -r .tmp-template/. .
-rm -rf .tmp-template
+pnpm add ${PACKAGE} react react-dom react-router tw-animate-css
+pnpm add -D tailwindcss @tailwindcss/vite
 \`\`\`
 
-## Step 3 — Install dependencies
+## Step 2: Wire the styles
 
-\`\`\`bash
-pnpm install${deps}
+In my Tailwind entry CSS file (the one with \`@import 'tailwindcss'\`):
+
+\`\`\`css
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '${PACKAGE}/styles.css';
+
+/* Path relative to this CSS file: adjust it. */
+@source '../node_modules/${PACKAGE}/dist';
 \`\`\`
 
-## Step 4 — Verify the setup
+## Step 3: Define the design tokens
+
+\`styles.css\` defines no color. In the same CSS file, define every token in
+\`:root\` and \`.dark\` as complete colors (for example \`oklch(...)\`):
+\`--radius\`, \`--background\`, \`--foreground\`, \`--card\`, \`--card-foreground\`,
+\`--popover\`, \`--popover-foreground\`, \`--primary\`, \`--primary-foreground\`,
+\`--secondary\`, \`--secondary-foreground\`, \`--muted\`, \`--muted-foreground\`,
+\`--accent\`, \`--accent-foreground\`, \`--destructive\`, \`--border\`, \`--input\`,
+\`--ring\`, \`--chart-1\` to \`--chart-5\`, \`--sidebar\`, \`--sidebar-foreground\`,
+\`--sidebar-primary\`, \`--sidebar-primary-foreground\`, \`--sidebar-accent\`,
+\`--sidebar-accent-foreground\`, \`--sidebar-border\`, \`--sidebar-ring\`.
+The neutral palette of the template is in \`src/index.css\` of ${REPO_URL}.
+
+## Step 4: Mount the providers and the router
+
+\`\`\`tsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { RouterProvider } from 'react-router'
+import {
+  BrandProvider,
+  ThemeProvider,
+  createAppRouter,
+} from '${PACKAGE}'
+import './app.css'
+
+const router = createAppRouter()
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ThemeProvider defaultTheme="system" storageKey="my-app-theme">
+      <BrandProvider brand={{ name: 'My product' }}>
+        <RouterProvider router={router} />
+      </BrandProvider>
+    </ThemeProvider>
+  </StrictMode>
+)
+\`\`\`
+
+Then add the anti-flash script of the README ("Avoiding the flash of the wrong
+theme") to \`index.html\`, with the same storage key and default theme.
+
+## Step 5: Verify
 
 \`\`\`bash
-pnpm type-check   # TypeScript check
-pnpm dev          # Start dev server at http://localhost:5173
+pnpm dev   # http://localhost:5173
 \`\`\`
 
 ## Kit details
 
-- **Starter Kit**: ${kit.label} — ${kit.description}
-- **Default layout**: ${kit.layout} (use \`?layout=\` URL param to override)
+- **Starter kit**: ${kit.label}: ${kit.description}
+- **Default layout**: ${kit.layout} (the \`?layout=\` URL param overrides it)
 - ${styleNote}
-- **Entry point**: \`/kit/${kit.id}\` (add to your router or navigate directly)
-- **Auth pages**: \`/auth/login\`, \`/auth/signup\`, \`/auth/forgot-password\`
-- **Settings**: \`/kit/${kit.id}/settings\`
+- **Routes**: \`createAppRouter()\` already serves \`/kit/${kit.id}\`, the
+  authentication pages (\`/auth/login\`, \`/auth/signup\`,
+  \`/auth/forgot-password\`) and the settings (\`/kit/${kit.id}/settings\`)
+  (the landing kit has no settings). \`createAppRouter({ home: <Home /> })\`
+  replaces the default redirect at \`/\`.
+- **Direct imports**: \`import { manifest } from '${PACKAGE}/kits/${kit.id}'\`
+- The kit pages show fixed English copy and mock data: they are not configurable.
 
-## Path aliases
-
-Make sure your project's \`vite.config.ts\` and \`tsconfig.app.json\` have the \`@/*\` alias
-pointing to \`./src/*\` — this is already configured in the template files.`
+Full documentation: ${REPO_URL}#readme`
 }
 
 export function GetStarted() {
@@ -252,10 +226,13 @@ export function GetStarted() {
 
   const handleCopy = () => {
     if (!prompt) return
-    navigator.clipboard.writeText(prompt).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    })
+    navigator.clipboard
+      .writeText(prompt)
+      .then(() => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+      })
+      .catch(() => setCopied(false))
   }
 
   const step1Done = selectedKit !== null
@@ -274,9 +251,9 @@ export function GetStarted() {
           Choose your starter kit and visual style. We'll generate a
           ready-to-use AI prompt that you can paste into{' '}
           <strong className="text-foreground">Cursor</strong> or{' '}
-          <strong className="text-foreground">Claude Code</strong> — it will run
-          git sparse-checkout to download only the files you need, without
-          pulling the entire showcase portal.
+          <strong className="text-foreground">Claude Code</strong> — it will
+          install the published package, wire the styles and tokens, and mount
+          the providers and the router.
         </p>
       </div>
 
@@ -390,9 +367,9 @@ export function GetStarted() {
               <span className="text-muted-foreground">
                 Prompt configured for:
               </span>
-              <Badge variant="secondary">{selectedKit!.label} kit</Badge>
+              <Badge variant="secondary">{selectedKit.label} kit</Badge>
               <span className="text-muted-foreground">+</span>
-              <Badge variant="secondary">{selectedStyle!.label} style</Badge>
+              <Badge variant="secondary">{selectedStyle.label} style</Badge>
             </div>
 
             {/* Code block */}
@@ -444,13 +421,13 @@ export function GetStarted() {
                   session in your target project
                 </li>
                 <li>
-                  Paste the prompt — the AI will run the commands to pull only
-                  the relevant template files
+                  Paste the prompt — the AI will install the package and set up
+                  your project (it needs a GitHub token with{' '}
+                  <code className="rounded bg-muted px-1">read:packages</code>{' '}
+                  in your environment, never in the chat)
                 </li>
                 <li>
-                  Run{' '}
-                  <code className="rounded bg-muted px-1">pnpm install</code>{' '}
-                  and <code className="rounded bg-muted px-1">pnpm dev</code>
+                  Run <code className="rounded bg-muted px-1">pnpm dev</code>
                 </li>
               </ol>
             </div>

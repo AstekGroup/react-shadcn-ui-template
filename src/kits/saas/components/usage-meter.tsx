@@ -46,6 +46,7 @@ export function UsageMeter({ name, used, limit, unit }: UsageMeterProps) {
         </span>
       </div>
       <Progress
+        aria-label={`${name} usage`}
         value={isUnlimited ? 100 : percentage}
         className={cn('h-2', getProgressClass())}
       />

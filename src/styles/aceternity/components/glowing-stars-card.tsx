@@ -90,7 +90,7 @@ const Illustration = ({ mouseEnter }: { mouseEnter: boolean }) => {
         gap: '1px',
       }}
     >
-      {[...Array(stars)].map((_, starIdx) => {
+      {Array.from({ length: stars }, (_, starIdx) => {
         const isGlowing = glowingStars.includes(starIdx)
         const delay = (starIdx % 10) * 0.1
 

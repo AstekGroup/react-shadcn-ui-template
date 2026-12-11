@@ -23,7 +23,7 @@ export function SettingsLayout() {
   function handleTabChange(value: string) {
     const tab = tabs.find((t) => t.value === value)
     if (tab) {
-      navigate(tab.path)
+      void navigate(tab.path)
     }
   }
 

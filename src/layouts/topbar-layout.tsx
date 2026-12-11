@@ -61,7 +61,11 @@ export function TopbarLayout({ children, nav, title }: LayoutProps) {
           {isMobile ? (
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open navigation menu"
+                >
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
@@ -95,7 +99,7 @@ export function TopbarLayout({ children, nav, title }: LayoutProps) {
                 variant="ghost"
                 size="icon"
                 className="size-9 rounded-full"
-                aria-label="Open account menu"
+                aria-label="Open account menu for JD"
               >
                 <Avatar className="h-9 w-9">
                   <AvatarFallback>JD</AvatarFallback>

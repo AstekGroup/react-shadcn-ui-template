@@ -26,7 +26,11 @@ export function OnboardingWizard() {
           {totalCount} steps completed.
         </CardDescription>
         <div className="pt-2">
-          <Progress value={progressPercentage} className="h-2" />
+          <Progress
+            value={progressPercentage}
+            className="h-2"
+            aria-label="Onboarding progress"
+          />
         </div>
       </CardHeader>
       <CardContent>

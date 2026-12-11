@@ -33,35 +33,43 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./providers": {
       "types": "./dist/providers/index.d.ts",
-      "import": "./dist/providers/index.js"
+      "import": "./dist/providers/index.js",
+      "default": "./dist/providers/index.js"
     },
     "./layouts": {
       "types": "./dist/layouts/index.d.ts",
-      "import": "./dist/layouts/index.js"
+      "import": "./dist/layouts/index.js",
+      "default": "./dist/layouts/index.js"
     },
     "./pages": {
       "types": "./dist/pages/index.d.ts",
-      "import": "./dist/pages/index.js"
+      "import": "./dist/pages/index.js",
+      "default": "./dist/pages/index.js"
     },
     "./lib": {
       "types": "./dist/lib/index.d.ts",
-      "import": "./dist/lib/index.js"
+      "import": "./dist/lib/index.js",
+      "default": "./dist/lib/index.js"
     },
     "./hooks/*": {
       "types": "./dist/hooks/*.d.ts",
-      "import": "./dist/hooks/*.js"
+      "import": "./dist/hooks/*.js",
+      "default": "./dist/hooks/*.js"
     },
     "./kits/*": {
       "types": "./dist/kits/*/index.d.ts",
-      "import": "./dist/kits/*/index.js"
+      "import": "./dist/kits/*/index.js",
+      "default": "./dist/kits/*/index.js"
     },
     "./ui/*": {
       "types": "./dist/components/ui/*.d.ts",
-      "import": "./dist/components/ui/*.js"
+      "import": "./dist/components/ui/*.js",
+      "default": "./dist/components/ui/*.js"
     },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
@@ -70,12 +78,20 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:lib": "vite build --config vite.lib.config.ts",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives",
-    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0 --report-unused-disable-directives",
     "type-check": "tsc -b && tsc -p tsconfig.lib.json --noEmit",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,md}\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check:dist": "node scripts/check-dist.ts",
+    "check:pkg": "node scripts/check-pkg.ts",
+    "smoke": "playwright test",
+    "verify": "pnpm format:check && pnpm lint && pnpm type-check && pnpm test && pnpm build && pnpm check:pkg && pnpm smoke",
+    "preview": "vite preview",
     "prepare": "husky",
-    "prepublishOnly": "pnpm build:lib"
+    "prepublishOnly": "pnpm build:lib",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
   },
   "peerDependencies": {
     "react": ">=19.0.0",
@@ -106,22 +122,33 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "^3.1.0",
     "@commitlint/cli": "^21.1.0",
     "@commitlint/config-conventional": "^21.1.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^22.20.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "eslint": "^10.6.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "~7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "glob": "^13.0.6",
     "globals": "^17.7.0",
     "husky": "^9.1.7",
+    "jsdom": "^31.0.1",
     "lint-staged": "^17.0.8",
     "prettier": "^3.9.1",
+    "publint": "^0.3.25",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router": "^8.0.1",
@@ -130,10 +157,12 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.62.0",
     "vite": "^8.1.0",
-    "vite-plugin-dts": "^5.0.3"
+    "vite-plugin-dts": "^5.0.3",
+    "vitest": "^5.1.2"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
     "access": "restricted"
-  }
+  },
+  "packageManager": "pnpm@11.0.9"
 }

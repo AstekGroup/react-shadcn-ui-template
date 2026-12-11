@@ -25,6 +25,8 @@ export function ProductGallery({ productName }: ProductGalleryProps) {
         {thumbnails.map((index) => (
           <button
             key={index}
+            aria-label={`Show image ${index + 1}`}
+            aria-pressed={selected === index}
             onClick={() => setSelected(index)}
             className={cn(
               'bg-muted flex aspect-square items-center justify-center rounded-md border-2 transition-colors',

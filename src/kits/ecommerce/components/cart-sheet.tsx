@@ -44,13 +44,21 @@ export function CartSheet() {
                     ${item.product.price.toFixed(2)}
                   </p>
                   <div className="flex items-center gap-2">
-                    <Button variant="outline" size="icon-xs">
+                    <Button
+                      variant="outline"
+                      size="icon-xs"
+                      aria-label={`Decrease quantity of ${item.product.name}`}
+                    >
                       <Minus className="h-3 w-3" />
                     </Button>
                     <span className="w-8 text-center text-sm">
                       {item.quantity}
                     </span>
-                    <Button variant="outline" size="icon-xs">
+                    <Button
+                      variant="outline"
+                      size="icon-xs"
+                      aria-label={`Increase quantity of ${item.product.name}`}
+                    >
                       <Plus className="h-3 w-3" />
                     </Button>
                   </div>
@@ -59,7 +67,11 @@ export function CartSheet() {
                   <span className="text-sm font-medium">
                     ${(item.product.price * item.quantity).toFixed(2)}
                   </span>
-                  <Button variant="ghost" size="icon-xs">
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={`Remove ${item.product.name} from cart`}
+                  >
                     <Trash2 className="h-3 w-3 text-destructive" />
                   </Button>
                 </div>

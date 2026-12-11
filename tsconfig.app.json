@@ -29,5 +29,10 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "tests"],
+  // Read the sources with node:fs or run the compiler API: typed by tsconfig.node.json (Node types).
+  "exclude": [
+    "tests/contract/source-guards.test.ts",
+    "tests/contract/root-types.test.ts"
+  ]
 }

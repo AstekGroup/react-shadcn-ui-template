@@ -73,7 +73,7 @@ export function SidebarLayout({ children, nav, title }: LayoutProps) {
                   variant="ghost"
                   size="icon"
                   className="size-9 rounded-full"
-                  aria-label="Open account menu"
+                  aria-label="Open account menu for JD"
                 >
                   <Avatar className="h-9 w-9">
                     <AvatarFallback>JD</AvatarFallback>

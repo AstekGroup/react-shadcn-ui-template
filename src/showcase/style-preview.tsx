@@ -168,7 +168,7 @@ function DefaultSampler() {
             <span className="text-muted-foreground">Upload progress</span>
             <span className="font-medium">60%</span>
           </div>
-          <Progress value={60} />
+          <Progress value={60} aria-label="Upload progress" />
         </div>
       </section>
     </>

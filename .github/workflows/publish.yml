@@ -1,39 +1,110 @@
 name: Publish to GitHub Packages
 
-# Publishes @astekgroup/react-shadcn-ui-template to GitHub Packages whenever a
-# GitHub Release is published. Uses the built-in GITHUB_TOKEN (packages: write),
-# so no personal token is needed to publish.
+# Publishes @astekgroup/react-shadcn-ui-template to GitHub Packages. It only
+# starts from a published GitHub Release, or from a manual run on main. The
+# publish job needs the verify job (the whole `pnpm verify` oracle) to be
+# green in this same run. It uses the built-in GITHUB_TOKEN (packages: write,
+# publish job only): no personal token. The released commit must be on main.
+# Procedure: RELEASING.md.
+#
+# Actions are pinned by commit SHA (the tag is in the comment): bump them
+# together with the tag, never edit a SHA by hand.
 on:
   release:
     types: [published]
   workflow_dispatch:
 
+# No permission by default; each job asks for what it needs.
+permissions: {}
+
+# Never cancel a run in progress: cancelling a publication halfway could leave
+# a version published without the run having finished. A second run waits.
+concurrency:
+  group: publish-${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  verify:
+    # Explicit entry condition: a published release, or a manual run whose ref
+    # is main (a manual run on any other branch or tag does nothing).
+    if: >-
+      github.event_name == 'release' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # Full history: the next step needs to compare the commit with main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # A release can target any branch or commit. Only code that went through
+      # main (reviewed, CI green) may be published: the commit of this run must
+      # be an ancestor of, or equal to, origin/main.
+      - name: Check the commit is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::commit $GITHUB_SHA is not on main: refusing to publish"
+            exit 1
+          fi
+
+      # pnpm version: the "packageManager" field of package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Node version: .nvmrc, kept aligned with "engines" in package.json.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # The tag is passed through the environment, never interpolated in a
+      # shell line. A manual run has no release, hence no tag to compare.
+      - name: Check the release tag is "v" + the package.json version
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/check-release-tag.ts
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browser and system dependencies
+        run: pnpm exec playwright install --with-deps chromium
+
+      # The same oracle as ci.yml: format, lint, types, tests, build, package
+      # checks and smoke test.
+      - name: Verify
+        run: pnpm verify
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 11.0.9
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           registry-url: https://npm.pkg.github.com
           scope: '@astekgroup'
           cache: pnpm
 
-      - name: Install dependencies
+      - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile
 
-      - name: Build library
-        run: pnpm build:lib
-
+      # The one and only build of this job is the "prepublishOnly" script
+      # (pnpm build:lib), which pnpm runs right before packing: dist/ is
+      # always rebuilt from the checked-out sources, so a stale dist/ can never
+      # be published, and nothing is built twice. No separate build step.
       - name: Publish
         run: pnpm publish --no-git-checks
         env:

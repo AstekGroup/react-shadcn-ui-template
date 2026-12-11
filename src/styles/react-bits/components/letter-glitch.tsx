@@ -29,7 +29,7 @@ export const LetterGlitch = ({
   >([])
   const grid = useRef({ columns: 0, rows: 0 })
   const context = useRef<CanvasRenderingContext2D | null>(null)
-  const lastGlitchTime = useRef(Date.now())
+  const lastGlitchTime = useRef(0)
 
   const lettersAndSymbols = Array.from(characters)
 
@@ -49,9 +49,12 @@ export const LetterGlitch = ({
 
   const hexToRgb = (hex: string) => {
     const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i
-    hex = hex.replace(shorthandRegex, (_m, r, g, b) => {
-      return r + r + g + g + b + b
-    })
+    hex = hex.replace(
+      shorthandRegex,
+      (_m: string, r: string, g: string, b: string) => {
+        return r + r + g + g + b + b
+      }
+    )
 
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
     return result
@@ -179,8 +182,8 @@ export const LetterGlitch = ({
     }
   }
 
-  const animate = () => {
-    const now = Date.now()
+  // `now` is the requestAnimationFrame timestamp (no impure call in render).
+  const animate = (now: number) => {
     if (now - lastGlitchTime.current >= glitchSpeed) {
       updateLetters()
       drawLetters()
@@ -200,7 +203,8 @@ export const LetterGlitch = ({
 
     context.current = canvas.getContext('2d')
     resizeCanvas()
-    animate()
+    lastGlitchTime.current = performance.now()
+    animate(performance.now())
 
     let resizeTimeout: ReturnType<typeof setTimeout>
 
@@ -209,7 +213,7 @@ export const LetterGlitch = ({
       resizeTimeout = setTimeout(() => {
         cancelAnimationFrame(animationRef.current as number)
         resizeCanvas()
-        animate()
+        animate(performance.now())
       }, 100)
     }
 

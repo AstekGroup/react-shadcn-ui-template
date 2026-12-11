@@ -159,6 +159,9 @@ export const ClickSpark: React.FC<ClickSparkProps> = ({
   }
 
   return (
+    // Decorative click effect: the wrapper is not a control, its children keep
+    // their own keyboard handling.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div className="relative h-full w-full" onClick={handleClick}>
       <canvas
         ref={canvasRef}

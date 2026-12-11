@@ -126,7 +126,7 @@ export const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>(
           const randomIndex = Math.floor(Math.random() * total)
           return Math.abs(randomIndex - index) * staggerDuration
         }
-        return Math.abs((staggerFrom as number) - index) * staggerDuration
+        return Math.abs(staggerFrom - index) * staggerDuration
       },
       [staggerFrom, staggerDuration]
     )
