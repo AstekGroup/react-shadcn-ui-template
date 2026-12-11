@@ -46,6 +46,12 @@ through `prepublishOnly`). A manual run is also possible
 (`gh workflow run publish.yml --ref main`) and only works on `main`; it has no
 tag to compare, so use it only to publish the version already in `main`.
 
+The workflow also refuses a release whose commit is not on `main` (a release
+created with `--target some-branch` fails at the "Check the commit is on main"
+step). Recommended repository setting, to be done by an organization owner: a
+tag ruleset on `v*` that restricts who can create tags, so only maintainers can
+start a publication.
+
 A published version cannot be republished: if the workflow fails after the
 publish step, bump the version again.
 

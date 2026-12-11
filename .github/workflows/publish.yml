@@ -4,7 +4,8 @@ name: Publish to GitHub Packages
 # starts from a published GitHub Release, or from a manual run on main. The
 # publish job needs the verify job (the whole `pnpm verify` oracle) to be
 # green in this same run. It uses the built-in GITHUB_TOKEN (packages: write,
-# publish job only): no personal token. Procedure: RELEASING.md.
+# publish job only): no personal token. The released commit must be on main.
+# Procedure: RELEASING.md.
 #
 # Actions are pinned by commit SHA (the tag is in the comment): bump them
 # together with the tag, never edit a SHA by hand.
@@ -34,7 +35,21 @@ jobs:
     permissions:
       contents: read
     steps:
+      # Full history: the next step needs to compare the commit with main.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      # A release can target any branch or commit. Only code that went through
+      # main (reviewed, CI green) may be published: the commit of this run must
+      # be an ancestor of, or equal to, origin/main.
+      - name: Check the commit is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" FETCH_HEAD; then
+            echo "::error::commit $GITHUB_SHA is not on main: refusing to publish"
+            exit 1
+          fi
 
       # pnpm version: the "packageManager" field of package.json.
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
