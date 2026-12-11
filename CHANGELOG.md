@@ -7,7 +7,7 @@
 Consumer-visible changes:
 
 - The published `MinimalLayout` no longer renders a "Showcase" back button (it pointed at a route of the unpublished showcase). The showcase router now injects it itself.
-- `Toaster` now follows the theme of the library and therefore requires the library `ThemeProvider` (it used to read `next-themes`, whose provider the library never mounts, so it ignored the user's explicit choice). Render it inside `ThemeProvider`, otherwise `useTheme` throws.
+- `Toaster` now follows the theme of the library and therefore requires the library `ThemeProvider` (it used to read `next-themes`, whose provider the library never mounts, so it ignored the user's explicit choice). Render it inside `ThemeProvider`: without it, `Toaster` stays on the light theme.
 - `zod`, `@hookform/resolvers` and `next-themes` are no longer dependencies: nothing in the library imported them. Add them to your own project if you use them.
 
 Fixes:

@@ -311,7 +311,7 @@ Any change a consumer of `dist/` can see needs a changeset (`pnpm changeset`).
 ### Adding a shadcn component
 
 ```bash
-pnpm dlx shadcn@latest add <component>
+pnpm dlx shadcn@4.24.1 add <component>
 ```
 
 The component lands in `src/components/ui/` (configuration in
