@@ -106,6 +106,14 @@ export default defineConfig([
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   {
+    // FlipCard flips on a mouse click (or on hover) only. Making it keyboard
+    // operable (role, tab stop, key handler) adds a tab stop to every consumer
+    // of the animate-ui variation, i.e. a behaviour change that this lot must
+    // not make. To lift in the lot that accepts accessibility behaviour changes.
+    files: ['src/styles/animate-ui/components/flip-card.tsx'],
+    rules: { 'jsx-a11y/click-events-have-key-events': 'off' },
+  },
+  {
     // Plain JS config files: no type information.
     files: ['**/*.{js,mjs}'],
     extends: [js.configs.recommended, tseslint.configs.disableTypeChecked],

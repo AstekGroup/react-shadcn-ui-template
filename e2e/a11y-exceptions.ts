@@ -1,9 +1,10 @@
 /**
  * Accessibility violations (axe, impact serious or critical) that are known
  * and NOT fixed in lot 1, because fixing them changes the rendering (colour
- * tokens) of the library or of the showcase. Everything that could be fixed
- * without changing the API or the rendering was fixed (names of icon buttons
- * and links, progress bars, tab panels, focusable scroll regions, ...).
+ * tokens) or the behaviour (a new tab stop, a new DOM element) of the library
+ * or of the showcase. Everything that could be fixed without changing the API,
+ * the rendering or the behaviour was fixed (names of icon buttons and links,
+ * progress bars, ...).
  *
  * Every entry is narrow (rule + selector + route + colour scheme) and names
  * the lot that lifts it. An exception that no longer matches anything fails
@@ -27,6 +28,10 @@ const CONTRAST =
 const MUTED =
   'text-muted-foreground on bg-muted measures 4.34:1 (AA needs 4.5:1): the token itself must be darkened, which changes the rendering of every consumer.'
 const LOT = 'design tokens and contrast lot (not yet scheduled)'
+const A11Y_LOT = 'accessibility behaviour lot (not yet scheduled)'
+
+const KITS_WITH_SETTINGS = ['dashboard', 'saas', 'ecommerce']
+const ALL_SCHEMES: A11yException['schemes'] = ['light', 'dark']
 
 const contrast = (
   route: string,
@@ -42,7 +47,45 @@ const contrast = (
   liftedBy: LOT,
 })
 
+// Settings tabs: the routed page is not wrapped in a tab panel, so the
+// aria-controls of the active tab points to nothing. Fixing it means wrapping
+// the <Outlet /> of SettingsLayout in TabsContent: a new tabpanel element (and
+// tab stop) in every consumer. Only the active tab is reported, hence one
+// entry per route; the radix id prefix is generated, so only the suffix is
+// matched.
+const settingsTabs = KITS_WITH_SETTINGS.flatMap((kit) =>
+  [
+    ['', 'general'],
+    ['/profile', 'profile'],
+    ['/notifications', 'notifications'],
+  ].map(([path, tab]): A11yException => ({
+    rule: 'aria-valid-attr-value',
+    route: `/kit/${kit}/settings${path}`,
+    selector: `-trigger-${tab}`,
+    schemes: ALL_SCHEMES,
+    reason:
+      'aria-controls of the active settings tab references a tab panel that does not exist (the routed page is not wrapped in TabsContent): adding it adds a tabpanel and a tab stop to every consumer.',
+    liftedBy: A11Y_LOT,
+  }))
+)
+
+// Scrollable <main> of SidebarLayout and TopbarLayout: keyboard users cannot
+// scroll it unless it is focusable. Fixing it means tabIndex={0} on <main>,
+// i.e. a new tab stop and focus ring in every consumer application. Only the
+// profile page is tall enough to overflow at the viewport of the smoke test.
+const scrollableMain = KITS_WITH_SETTINGS.map((kit): A11yException => ({
+  rule: 'scrollable-region-focusable',
+  route: `/kit/${kit}/profile`,
+  selector: 'main',
+  schemes: ALL_SCHEMES,
+  reason:
+    'The scrollable <main> of the layout is not keyboard focusable: making it focusable adds a tab stop and a focus ring to every consumer application.',
+  liftedBy: A11Y_LOT,
+}))
+
 export const A11Y_EXCEPTIONS: A11yException[] = [
+  ...settingsTabs,
+  ...scrollableMain,
   contrast('/showcase/layouts', '.bg-muted.px-2.py-1', ['light'], MUTED),
   contrast('/showcase/get-started', '.text-violet-500', ['light', 'dark']),
   contrast('/showcase/get-started', '.text-pink-500', ['light']),

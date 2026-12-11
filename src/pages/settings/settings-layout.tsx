@@ -1,5 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/pages/_shared/page-header'
 import { PageShell } from '@/pages/_shared/page-shell'
 
@@ -33,9 +33,7 @@ export function SettingsLayout() {
         title="Settings"
         description="Manage your account settings and preferences."
       />
-      {/* The routed page is the tab panel, so aria-controls of each tab points
-          to a real element; gap-6 keeps the spacing of PageShell. */}
-      <Tabs value={activeTab} onValueChange={handleTabChange} className="gap-6">
+      <Tabs value={activeTab} onValueChange={handleTabChange}>
         <TabsList>
           {tabs.map((tab) => (
             <TabsTrigger key={tab.value} value={tab.value}>
@@ -43,10 +41,8 @@ export function SettingsLayout() {
             </TabsTrigger>
           ))}
         </TabsList>
-        <TabsContent value={activeTab}>
-          <Outlet />
-        </TabsContent>
       </Tabs>
+      <Outlet />
     </PageShell>
   )
 }

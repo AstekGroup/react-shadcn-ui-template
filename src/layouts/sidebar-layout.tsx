@@ -90,16 +90,7 @@ export function SidebarLayout({ children, nav, title }: LayoutProps) {
               </DropdownMenuContent>
             </DropdownMenu>
           </header>
-          {/* Scrollable region: it must be focusable so keyboard users can scroll
-          it (axe: scrollable-region-focusable), hence the exception to the
-          no-noninteractive-tabindex rule. */}
-          <main
-            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-            tabIndex={0}
-            className="flex-1 overflow-y-auto p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            {children}
-          </main>
+          <main className="flex-1 overflow-y-auto p-6">{children}</main>
         </div>
       </div>
     </SidebarProvider>

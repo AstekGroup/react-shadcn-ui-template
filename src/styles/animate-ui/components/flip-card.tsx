@@ -25,20 +25,7 @@ export const FlipCard = ({
     <div
       className={cn('relative cursor-pointer', className)}
       style={{ perspective: '1000px' }}
-      role={triggerOnHover ? undefined : 'button'}
-      tabIndex={triggerOnHover ? undefined : 0}
-      aria-pressed={triggerOnHover ? undefined : flipped}
       onClick={triggerOnHover ? undefined : () => setFlipped((p) => !p)}
-      onKeyDown={
-        triggerOnHover
-          ? undefined
-          : (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                setFlipped((p) => !p)
-              }
-            }
-      }
       onMouseEnter={triggerOnHover ? () => setFlipped(true) : undefined}
       onMouseLeave={triggerOnHover ? () => setFlipped(false) : undefined}
     >
